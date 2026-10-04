@@ -1,0 +1,29 @@
+<!--
+Post-class survey slide, included at the end of every lecture deck
+(see the include line at the bottom of each deck).
+If the form URL changes: update the link below, regenerate
+assets/img/post_class_survey_qr.svg (for example, in R:
+qrcode::generate_svg(qrcode::qr_code("<new url>"), "assets/img/post_class_survey_qr.svg")),
+and update the same link in key_info/*.qmd.
+-->
+
+## Post-class survey {.center}
+
+:::: {.columns}
+
+::: {.column width="55%"}
+Please complete the post-class survey before you leave.
+
+- Choose **today's class** from the list.
+- It counts toward attendance and tells me what needs more explanation.
+
+\
+
+[Open the post-class survey](https://docs.google.com/forms/d/e/1FAIpQLSdvCW0Un1SUjHjQyRDcPgoUWjtVPiO8FObBKFxLIrHqnKfIGA/viewform){target="_blank"}
+:::
+
+::: {.column width="45%"}
+![](../../assets/img/post_class_survey_qr.svg){fig-alt="QR code linking to the post-class survey" width="85%" fig-align="center"}
+:::
+
+::::

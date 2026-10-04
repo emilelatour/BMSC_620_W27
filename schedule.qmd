@@ -48,6 +48,7 @@ schedule_formatted <- schedule_raw %>%
     Topic = case_when(
       type == "due_date" ~ sprintf('<span style="color: #3070BF; font-weight: bold;">%s</span>', topic),
       type == "lab" ~ sprintf('<em>%s</em>', topic),
+      type == "holiday" ~ sprintf('<strong>%s</strong>', topic),
       TRUE ~ topic
     ),
     
