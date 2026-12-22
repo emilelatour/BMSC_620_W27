@@ -36,9 +36,11 @@ week,date_var,lesson,topic,readings,key_info,slides_qmd,slides_pdf,code_along,re
 9,w9d2,19,Comparing means with ANOVA,"5.5, extra",,lessons/19_anova/19_anova.qmd,,,,lecture
 9,hw7,,HW 7 due @ 11 pm,,,,,,,due_date
 10,w10d1,20,Nonparametric tests,Extra,key_info/w10d1.qmd,lessons/20_nonparametric/20_nonparametric.qmd,,,,lecture
-10,w10d1,R06,Visual communication with ggplot2,,,lessons/R06_ggplot_polish/R06_ggplot_polish.qmd,,code_along/R06_ggplot_polish_code_along.qmd,,lab
+10,w10d1,,"Guest talk: Animal studies and small samples (Byung Park, 10:00–10:30)",,,,,,,lecture
+10,w10d1,R06,Visual communication with ggplot2 (self-paced),,,lessons/R06_ggplot_polish/R06_ggplot_polish.qmd,,code_along/R06_ggplot_polish_code_along.qmd,,lab
 10,w10d2,21,Correlation and simple linear regression,"1.6, 6.1-6.4",key_info/w10d2.qmd,lessons/21_slr/21_slr.qmd,,,,lecture
-10,w10d2,R07,Tables and formatted output,,,lessons/R07_tables/R07_tables.qmd,,code_along/R07_tables_code_along.qmd,,lab
+10,w10d2,,"Guest talk: RNA-seq and single-cell data (Lina Gao, 10:00–10:30)",,,,,,,lecture
+10,w10d2,R07,Tables and formatted output (self-paced),,,lessons/R07_tables/R07_tables.qmd,,code_along/R07_tables_code_along.qmd,,lab
 10,hw8,,HW 8 due @ 11 pm,,,,,,,due_date
 11,w11d1,22,Final exam review,,key_info/w11d1.qmd,lessons/22_final_review/22_final_review.qmd,,,,lecture
 11,final_open,,"Final exam opens @ 3 pm (cumulative, emphasis on Lessons 13–21)",,,,,,,due_date

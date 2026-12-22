@@ -39,13 +39,7 @@ All office hours use the same link: [Join on Webex](https://ohsu.webex.com/ohsu/
 **Emile**
 {{< iconify icon-park-solid time size=24px >}} Thursday, 1:00–2:00 PM
 
-**Maryam**
-{{< iconify icon-park-solid time size=24px >}} Wednesday, 11:00 AM–12:00 PM
-
-**Nic**
-{{< iconify icon-park-solid time size=24px >}} TBD
-
-**Yi**
+**TAs (Maryam, Nic, and Yi)**
 {{< iconify icon-park-solid time size=24px >}} Friday, 11:00 AM–12:00 PM
 
 
