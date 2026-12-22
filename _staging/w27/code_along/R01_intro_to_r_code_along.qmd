@@ -1,0 +1,119 @@
+---
+title: "R01: Introduction to R, RStudio, and Quarto"
+subtitle: "BMSC 620 | Code-along"
+author: "Your Name Here"
+date: today
+format:
+  html:
+    toc: true
+    toc-location: left
+    embed-resources: true
+---
+
+## How to use this file
+
+Open this file in RStudio and follow along during class. Edit it as much as you like: it's your copy.
+
+When you're done, click **Render** to create an `.html` file. That is the same workflow you will use for HW 0 and every homework after it.
+
+**Your notes:**
+
+
+
+
+---
+
+## Part 1: Formatting text
+
+Use the **Visual** editor (top left of this file) to practice formatting. Format each line below the way it says.
+
+Make this sentence bold.
+
+Make this sentence italic.
+
+In this sentence, format the word mean as code.
+
+**Your notes:**
+
+
+
+
+### Headers
+
+Add a 1st, 2nd, and 3rd level header below this line.
+
+
+
+
+### Lists
+
+Add a bulleted list with a sub-list, and a numbered list.
+
+
+
+
+### Tables
+
+Insert a small table (Visual editor: **Insert → Table**).
+
+
+
+
+### Anything else
+
+Try anything else you're curious about: a link, an image, a block quote.
+
+
+
+
+---
+
+## Part 2: Look at the Markdown
+
+Switch to the **Source** editor (top left of this file). Look at the symbols that create the bold text, headers, lists, and table you just made.
+
+**Your notes:**
+
+
+
+
+---
+
+## Part 3: Code chunks
+
+Insert a code chunk:
+
+- Mac: `Cmd + Option + I`
+- Windows: `Ctrl + Alt + I`
+
+Then run code with `Cmd/Ctrl + Enter`.
+
+Run the code in this chunk:
+
+```{r}
+y <- 5
+y
+```
+
+Now insert your own chunk below and try some arithmetic (for example, `2 + 3` or `10 / 4`).
+
+
+
+
+**Your notes:**
+
+
+
+
+---
+
+## Part 4: Render
+
+Click **Render**. An `.html` file appears next to this `.qmd` file.
+
+**Questions to think about:**
+
+1. What went smoothly?
+2. What hurdles did you encounter?
+
+**Your notes:**

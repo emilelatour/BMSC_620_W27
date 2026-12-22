@@ -1,0 +1,464 @@
+---
+title: "Lesson 8a: EDA, Part 1: Data Wrangling and Summaries"
+subtitle: "BMSC 620 | Code-along"
+author: "Your Name Here"
+date: today
+format:
+  html:
+    toc: true
+    toc-location: left
+    embed-resources: true
+execute:
+  warning: false
+  message: false
+---
+
+## Overview
+
+Today we'll learn tools for:
+
+- **Data wrangling** with `dplyr` (manipulating data)
+- **Summary tables** with `janitor` and `rstatix` (easier summaries)
+
+Data visualization with `ggplot2` is next class (Lesson 8b).
+
+---
+
+## Setup
+
+First, load the packages we'll use today:
+
+```{r}
+#| message: false
+#| warning: false
+
+# install.packages("tidyverse")
+# install.packages("janitor")
+# install.packages("rstatix")
+# install.packages("skimr")
+
+# Packages for class
+library(dplyr)    # Part of tidyverse
+library(ggplot2)  # Part of tidyverse
+library(janitor)  # for working with dirty data 
+library(rstatix)  # Pipe-Friendly Framework for Basic Statistical Tests
+library(skimr)    # Compact and Flexible Summaries of Data
+
+# Text book package with datasets
+library(oibiostat)
+```
+
+Load the NHANES data:
+
+```{r}
+data("nhanes.samp.adult")
+```
+
+**Your notes:**
+
+
+
+
+---
+
+## Exploring the data
+
+### glimpse()
+
+`glimpse()` is the tidyverse version of `str()`. It shows you the structure of your data.
+
+```{r}
+glimpse(nhanes.samp.adult)
+```
+
+**Your notes:**
+
+
+### skim()
+
+`skim()` from the skimr package gives you a comprehensive summary of your data, including summary statistics and mini histograms.
+
+```{r}
+skim(nhanes.samp.adult)
+```
+
+**Your notes:**
+
+---
+
+## Tibbles
+
+A **tibble** is the tidyverse version of a data frame. It's essentially the same thing, just with nicer printing.
+
+```{r}
+# Print the data
+nhanes.samp.adult
+```
+
+**Your notes:**
+
+
+
+
+---
+
+## The Pipe Operator: `%>%`
+
+The pipe operator `%>%` takes the output from one function and passes it as input to the next function.
+
+Think of it as: "and then..."
+
+### Without pipes (nested functions)
+
+```{r}
+# Read from inside-out
+head(nhanes.samp.adult)
+```
+
+### With pipes
+
+```{r}
+# Read from left to right (or top to bottom)
+nhanes.samp.adult %>% 
+  head()
+```
+
+**Your notes:**
+
+
+
+
+---
+
+## dplyr: The main verbs
+
+The `dplyr` package gives us functions (verbs) for manipulating data:
+
+- `filter()` - keep rows that meet a condition
+- `select()` - keep or drop columns
+- `mutate()` - create new columns or modify existing ones
+- `arrange()` - sort rows
+- `group_by()` and `summarize()` - summarize data by group
+
+---
+
+## filter()
+
+`filter()` keeps rows that meet certain conditions.
+
+### Filter to one condition
+
+```{r}
+# Keep only people with diabetes
+nhanes.samp.adult %>%
+  filter(Diabetes == "Yes")
+```
+
+### Filter with multiple conditions
+
+```{r}
+# Keep only females over age 50
+nhanes.samp.adult %>%
+  filter(Gender == "female", Age > 50)
+```
+
+### Other comparison operators
+
+```{r}
+# Greater than or equal to
+nhanes.samp.adult %>%
+  filter(BMI >= 30)
+```
+
+**Your notes:**
+
+
+
+
+---
+
+## select()
+
+`select()` keeps (or drops) specific columns.
+
+### Select certain columns
+
+```{r}
+# Keep only demographic variables
+nhanes.samp.adult %>%
+  select(Age, Gender, Race1, Education)
+```
+
+### Select a range of columns
+
+```{r}
+# Keep columns from Age through Education
+nhanes.samp.adult %>%
+  select(Age:Education)
+```
+
+### Drop columns
+
+```{r}
+# Drop the ID column
+nhanes.samp.adult %>%
+  select(-ID)
+```
+
+**Your notes:**
+
+
+
+
+---
+
+## mutate()
+
+`mutate()` creates new columns or modifies existing ones.
+
+**Important:** `mutate()` does NOT change your original data unless you save it!
+
+### Create a new column
+
+```{r}
+# Create BMI categories
+nhanes.samp.adult %>%
+  mutate(bmi_category = case_when(
+    BMI < 18.5 ~ "Underweight",
+    BMI < 25 ~ "Normal",
+    BMI < 30 ~ "Overweight",
+    BMI >= 30 ~ "Obese"
+  ))
+```
+
+### Create multiple columns at once
+
+```{r}
+# Create height in meters and weight in kg
+nhanes.samp.adult %>%
+  mutate(
+    height_m = Height / 100,
+    weight_kg = Weight * 0.453592
+  )
+```
+
+**Your notes:**
+
+
+
+
+---
+
+## Combining dplyr verbs
+
+You can chain multiple operations together with the pipe!
+
+```{r}
+# Filter, select, and mutate in one pipeline
+nhanes.samp.adult %>%
+  filter(Age >= 40) %>%
+  select(Age, Gender, BMI, Diabetes) %>%
+  mutate(bmi_category = case_when(
+    BMI < 25 ~ "Normal or underweight",
+    BMI >= 25 ~ "Overweight or obese"
+  ))
+```
+
+**Your notes:**
+
+
+
+
+---
+
+## arrange()
+
+`arrange()` sorts rows by one or more variables.
+
+```{r}
+# Sort ascending (default)
+nhanes.samp.adult %>%
+  select(ID, Age, BMI) %>%
+  arrange(Age) %>%
+  head(8)
+```
+
+```{r}
+# Sort descending with desc()
+nhanes.samp.adult %>%
+  select(ID, Age, BMI) %>%
+  arrange(desc(Age)) %>%
+  head(8)
+```
+
+```{r}
+# Sort by Gender, then by Age (descending) within each gender
+nhanes.samp.adult %>%
+  select(ID, Gender, Age, BMI) %>%
+  arrange(Gender, desc(Age)) %>%
+  head(8)
+```
+
+**Your notes:**
+
+
+
+
+---
+
+## group_by()
+
+`group_by()` groups your data by one or more variables. It's most useful when combined with other functions.
+
+```{r}
+# Group by gender
+nhanes.samp.adult %>%
+  group_by(Gender)
+```
+
+Note: By itself, `group_by()` doesn't change how the data looks. It sets up groups for the next operation.
+
+### group_by() with summarize()
+
+```{r}
+# Without grouping
+nhanes.samp.adult %>%
+  summarize(
+    mean_bmi = mean(BMI, na.rm = TRUE),
+    sd_bmi = sd(BMI, na.rm = TRUE),
+    n = n()
+  )
+```
+
+```{r}
+# With grouping by Gender
+nhanes.samp.adult %>%
+  group_by(Gender) %>%
+  summarize(
+    mean_bmi = mean(BMI, na.rm = TRUE),
+    sd_bmi = sd(BMI, na.rm = TRUE),
+    n = n()
+  )
+```
+
+`n()` counts the number of observations in each group.
+
+### Chaining multiple verbs
+
+**Question:** What is the mean BMI for people over age 50, by diabetes status?
+
+```{r}
+nhanes.samp.adult %>%
+  filter(Age > 50) %>%
+  select(Age, BMI, Diabetes) %>%
+  group_by(Diabetes) %>%
+  summarize(
+    n = n(),
+    mean_bmi = mean(BMI, na.rm = TRUE),
+    sd_bmi = sd(BMI, na.rm = TRUE)
+  )
+```
+
+**Your notes:**
+
+
+
+
+---
+
+## Summary tables with janitor
+
+The `janitor` package makes creating frequency tables much easier than base R!
+
+### tabyl() - frequency tables
+
+```{r}
+# One-way frequency table
+nhanes.samp.adult %>%
+  tabyl(Gender)
+```
+
+```{r}
+# Two-way table (cross-tabulation)
+nhanes.samp.adult %>%
+  tabyl(Gender, Diabetes)
+```
+
+### Adding percentages
+
+```{r}
+# Add row percentages
+nhanes.samp.adult %>%
+  tabyl(Gender, Diabetes) %>%
+  adorn_percentages("row") %>%
+  adorn_pct_formatting(digits = 1)
+```
+
+```{r}
+# Add totals
+nhanes.samp.adult %>%
+  tabyl(Gender, Diabetes) %>%
+  adorn_totals(c("row", "col"))
+```
+
+**Your notes:**
+
+
+
+
+---
+
+## Summary statistics with rstatix
+
+The `rstatix` package provides easy-to-use functions for summary statistics.
+
+### get_summary_stats()
+
+```{r}
+# Summary stats for BMI
+nhanes.samp.adult %>%
+  get_summary_stats(BMI, type = "mean_sd")
+```
+
+### Summary stats by group
+
+```{r}
+# BMI summary by gender
+nhanes.samp.adult %>%
+  group_by(Gender) %>%
+  get_summary_stats(BMI, type = "mean_sd")
+```
+
+```{r}
+# Multiple variables
+nhanes.samp.adult %>%
+  group_by(Gender) %>%
+  get_summary_stats(BMI, Height, Weight, type = "mean_sd")
+```
+
+**Your notes:**
+
+---
+
+## Key takeaways
+
+- **Pipes (`%>%`)** let you chain operations together
+- **`dplyr` verbs** manipulate data: `filter()`, `select()`, `mutate()`, `arrange()`, `group_by()` + `summarize()`
+- **`janitor::tabyl()`** makes clean frequency tables
+- **`rstatix::get_summary_stats()`** calculates summary statistics easily
+- **Nothing changes your original data** unless you explicitly save it with `<-`
+
+---
+
+## Practice on your own
+
+1. Filter the data to people with BMI > 30
+2. Calculate mean height by gender
+3. Create a two-way table of Gender and Diabetes status
+
+```{r}
+# Your code here
+
+```
+
+**Your notes:**

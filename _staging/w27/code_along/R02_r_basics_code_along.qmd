@@ -1,0 +1,411 @@
+---
+title: "R02: R Basics and Data Summaries"
+subtitle: "BMSC 620 | Code-along"
+author: "Your Name Here"
+date: today
+format:
+  html:
+    toc: true
+    toc-location: left
+    embed-resources: true
+execute:
+  warning: false
+  message: false
+---
+
+## How to use this file
+
+Run each chunk as we go (`Cmd/Ctrl + Enter` runs the current line; the green arrow runs the whole chunk). Add your own notes under each section.
+
+---
+
+## R as a calculator
+
+```{r}
+10^2
+3 ^ 7
+6/9
+9-43
+```
+
+```{r}
+4^3-2* 7+9 /2
+```
+
+**Your notes:**
+
+
+
+
+---
+
+## Variables (objects) in R
+
+Use `<-` to save a value as an object.
+
+```{r}
+x <- 5
+x
+```
+
+`=` also works, but `<-` is the convention in R.
+
+```{r}
+x = 5
+x
+```
+
+A sequence of integers:
+
+```{r}
+a <- 3:10
+a
+```
+
+Combine values with `c()`:
+
+```{r}
+b <- c(5, 12, 2, 100, 8)
+b
+```
+
+**Your notes:**
+
+
+
+
+---
+
+## Overwriting objects
+
+```{r}
+x <- 5
+x
+```
+
+```{r}
+x <- 10
+x
+```
+
+**Your notes:**
+
+
+
+
+---
+
+## Comments in R
+
+```{r}
+# This is a comment
+x <- 5   # assign 5 to x
+x
+```
+
+Comments can say **what** the code does, or **why** you're doing it:
+
+```{r}
+# Example: WHAT the code is doing
+# Adding two numbers and storing the result
+sum_result <- 2 + 3
+
+# Example: WHY
+# Creating a constant that will be reused later in the analysis
+total_score <- 2 + 3
+```
+
+**Your notes:**
+
+
+
+
+---
+
+## Quick practice
+
+Create these three objects in the chunk below, then print each one:
+
+- `y <- 8`
+- `c_vec <- 15:20`
+- `d_vec <- c(16:19, 22)`
+
+```{r}
+# Your code here
+
+```
+
+---
+
+## Using functions
+
+Functions take arguments. You can name the arguments...
+
+```{r}
+mean(x = 1:4)
+
+seq(from = 1, to = 12, by = 3)
+seq(by = 3, to = 12, from = 1)
+```
+
+...or rely on their order:
+
+```{r}
+mean(1:4)
+
+seq(1, 12, 3)
+```
+
+**Your notes:**
+
+
+
+
+---
+
+## Using functions for summary statistics
+
+These use `c_vec` from the quick practice above. (The first line re-creates it, in case you skipped that step.)
+
+```{r}
+c_vec <- 15:20
+mean(c_vec)
+sd(c_vec)
+```
+
+```{r}
+median(c_vec)
+IQR(c_vec)
+```
+
+**Quick check:** Do these functions return one number or many? Does that match what you expect a "summary" to do?
+
+**Your notes:**
+
+
+
+
+---
+
+## Working with a real dataset: `iris`
+
+### Load and view the data
+
+```{r}
+data(iris)
+```
+
+```{r}
+iris
+```
+
+`View()` opens the data in a spreadsheet-style tab. Run it in the console, not in a chunk.
+
+```{r}
+#| eval: false
+View(iris)
+```
+
+### Inspecting the dataset
+
+```{r}
+dim(iris)
+```
+
+```{r}
+names(iris)
+```
+
+```{r}
+str(iris)
+```
+
+### Viewing rows
+
+```{r}
+head(iris)
+tail(iris)
+```
+
+```{r}
+head(iris, 3)
+tail(iris, 2)
+```
+
+**Your notes:**
+
+
+
+
+---
+
+## Accessing a single variable with `$`
+
+```{r}
+iris$Petal.Length
+```
+
+---
+
+## Summarizing one numeric variable
+
+```{r}
+mean(iris$Petal.Length)
+sd(iris$Petal.Length)
+median(iris$Petal.Length)
+IQR(iris$Petal.Length)
+```
+
+### Quick summaries for all variables
+
+```{r}
+summary(iris)
+```
+
+**Your notes:**
+
+
+
+
+---
+
+## Missing values (`NA`)
+
+```{r}
+x <- c(2, 5, NA, 7)
+mean(x)
+```
+
+`na.rm = TRUE` tells R to drop the missing values first:
+
+```{r}
+mean(x, na.rm = TRUE)
+sd(x, na.rm = TRUE)
+median(x, na.rm = TRUE)
+IQR(x, na.rm = TRUE)
+```
+
+**Your notes:**
+
+
+
+
+---
+
+## Summarizing a categorical variable
+
+Counts:
+
+```{r}
+table(iris$Species)
+```
+
+Proportions and percentages:
+
+```{r}
+prop.table(table(iris$Species))
+```
+
+```{r}
+100 * prop.table(table(iris$Species))
+```
+
+**Your notes:**
+
+
+
+
+---
+
+## Quick plots
+
+A numeric variable:
+
+```{r}
+hist(iris$Petal.Length)
+```
+
+A categorical variable:
+
+```{r}
+barplot(table(iris$Species))
+```
+
+**Your notes:**
+
+
+
+
+---
+
+## R packages
+
+Install a package **once** (run in the console, not in this file):
+
+```{r}
+#| eval: false
+install.packages("dplyr")
+```
+
+Load it **every session**:
+
+```{r}
+library(dplyr)
+```
+
+### Using `::` to access package functions
+
+```{r}
+arrange(iris, Petal.Length)
+```
+
+`::` says which package a function comes from, without needing `library()`:
+
+```{r}
+dplyr::arrange(iris, Petal.Length)
+```
+
+**Your notes:**
+
+
+
+
+---
+
+## Textbook datasets
+
+Install the textbook's data package once (run in the console):
+
+```{r}
+#| eval: false
+install.packages("devtools")
+devtools::install_github("OI-Biostat/oi_biostat_data", force = TRUE)
+```
+
+Check that it worked:
+
+```{r}
+#| eval: false
+library(oibiostat)
+data(dds.discr)
+head(dds.discr)
+```
+
+**Your notes:**
+
+
+
+
+---
+
+## Practice on your own
+
+1. Create a vector of five numbers and find its mean and standard deviation.
+2. How many rows and columns does `iris` have?
+3. What is the median `Sepal.Width`?
+4. Make a histogram of `Sepal.Length`.
+
+```{r}
+# Your code here
+
+```

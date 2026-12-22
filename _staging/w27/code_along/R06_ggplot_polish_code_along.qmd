@@ -1,0 +1,641 @@
+---
+title: "R06: Visual Communication with ggplot2"
+subtitle: "BMSC 620 | Code-along"
+author: "Your Name Here"
+date: today
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    number-sections: true
+    theme: flatly
+    self-contained: true
+    code-fold: false
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup
+#| include: false
+
+# Load packages
+library(tidyverse)
+library(oibiostat)
+library(scales)
+
+# Load data
+data("nhanes.samp")
+
+# Set up HealthGen as a properly ordered factor with clean labels
+nhanes.samp <- nhanes.samp %>%
+  mutate(
+    HealthGen = factor(as.character(HealthGen),
+                       levels = c("Excellent", "Vgood", "Good", "Fair", "Poor"),
+                       labels = c("Excellent", "Very Good", "Good", "Fair", "Poor"))
+  )
+```
+
+# Introduction
+
+This document is your companion for R06. Work through each section
+alongside the lecture slides. The goal is to take a plain default ggplot and
+progressively improve it — adding a theme, colors, formatted axes, good labels,
+and annotation — until it is ready for a report or presentation.
+
+By the end of this document you will have practiced:
+
+- Applying and customizing themes with `theme_bw()` and `theme()`
+- Applying the Okabe-Ito palette with `scale_fill_manual()` and `scale_color_manual()`
+- Formatting axis labels with `scale_y_continuous()` and `scales` functions
+- Writing informative labels with `labs()`
+- Adding reference lines and text annotations with `geom_hline()` and `annotate()`
+
+---
+
+# Part 1: Themes
+
+## The default look
+
+Here is the starting plot we'll be improving throughout this module — systolic
+blood pressure (`BPSysAve`) by self-reported health status (`HealthGen`):
+
+```{r}
+#| label: default-plot
+#| fig-width: 7
+#| fig-height: 4
+
+ggplot(nhanes.samp %>% filter(!is.na(HealthGen), !is.na(BPSysAve)),
+       aes(x = HealthGen, y = BPSysAve)) +
+  geom_boxplot()
+```
+
+This runs without errors — but the grey background competes with the data, the
+axis labels are just variable names, and there's no context at all.
+
+## Built-in themes
+
+The fastest improvement: swap the theme. Add `+ theme_bw(base_size = 14)` to
+the plot above and re-run:
+
+```{r}
+#| label: theme-bw
+#| fig-width: 7
+#| fig-height: 4
+
+ggplot(nhanes.samp %>% filter(!is.na(HealthGen), !is.na(BPSysAve)),
+       aes(x = HealthGen, y = BPSysAve)) +
+  geom_boxplot() +
+  theme_bw(base_size = 14)
+```
+
+`base_size` scales all text proportionally. Try changing it to `12` or `16` and
+observe how the text changes.
+
+## Exercise 1.1: Try other themes
+
+The four most useful built-in themes are `theme_bw()`, `theme_classic()`,
+`theme_minimal()`, and `theme_grey()` (the default). Try each one by changing
+the theme in the chunk below:
+
+```{r}
+#| label: ex-1-1
+#| fig-width: 7
+#| fig-height: 4
+
+ggplot(nhanes.samp %>% filter(!is.na(BMI)),
+       aes(x = BMI)) +
+  geom_histogram(bins = 25, fill = "#0072B2", color = "white") +
+  theme_bw(base_size = 14)   # try changing this to theme_classic(), theme_minimal()
+```
+
+Which theme do you prefer for this plot? There's no single right answer — the
+important thing is that you're choosing intentionally.
+
+## `theme()` for fine control
+
+After setting a base theme, use `theme()` to adjust individual elements.
+The two most useful adjustments for homework and reports are removing minor
+gridlines and bolding the title:
+
+```{r}
+#| label: theme-customization
+#| fig-width: 7
+#| fig-height: 4
+
+ggplot(nhanes.samp %>% filter(!is.na(BMI)),
+       aes(x = BMI)) +
+  geom_histogram(bins = 25, fill = "#0072B2", color = "white") +
+  labs(title = "Distribution of BMI", x = "BMI (kg/m²)", y = "Count") +
+  theme_bw(base_size = 14) +
+  theme(
+    plot.title       = element_text(face = "bold"),
+    panel.grid.minor = element_blank()
+  )
+```
+
+## Exercise 1.2: Customize a theme
+
+Take the boxplot from the top of this section and add:
+
+1. `theme_classic(base_size = 14)` as the base theme
+2. A `theme()` call that bolds the plot title and moves the legend to the bottom
+
+```{r}
+#| label: ex-1-2
+#| fig-width: 7
+#| fig-height: 4
+
+ggplot(nhanes.samp %>% filter(!is.na(HealthGen), !is.na(BPSysAve)),
+       aes(x = HealthGen, y = BPSysAve)) +
+  geom_boxplot() +
+  labs(title = "Systolic Blood Pressure by Health Status") +
+  ___  +    # add base theme here
+  theme(
+    plot.title = element_text(___),   # bold the title
+    legend.position = ___             # move legend to bottom
+  )
+```
+
+::: {.callout-tip}
+`element_text(face = "bold")` is what you need for bolding. `"bottom"` is a
+valid string for `legend.position`.
+:::
+
+---
+
+# Part 2: Colors and Palettes
+
+## The default color problem
+
+When you map a variable to `fill` or `color`, ggplot2 picks colors automatically.
+They look fine but they're not colorblind-accessible:
+
+```{r}
+#| label: default-colors
+#| fig-width: 7
+#| fig-height: 4
+
+ggplot(nhanes.samp %>% filter(!is.na(HealthGen), !is.na(BPSysAve)),
+       aes(x = HealthGen, y = BPSysAve, fill = HealthGen)) +
+  geom_boxplot(alpha = 0.8) +
+  theme_bw(base_size = 14)
+```
+
+## The Okabe-Ito palette
+
+The Okabe-Ito palette is designed to be distinguishable under the most common
+forms of color vision deficiency. These are the 8 hex codes:
+
+```{r}
+#| label: oi-colors
+
+# The Okabe-Ito palette (hardcode these — you'll use them often)
+# "#E69F00"  orange
+# "#56B4E9"  sky blue
+# "#009E73"  green
+# "#0072B2"  blue
+# "#D55E00"  vermillion
+# "#CC79A7"  pink
+# "#F0E442"  yellow
+# "#000000"  black
+```
+
+Apply them with `scale_fill_manual()`:
+
+```{r}
+#| label: oi-applied
+#| fig-width: 7
+#| fig-height: 4
+
+ggplot(nhanes.samp %>% filter(!is.na(HealthGen), !is.na(BPSysAve)),
+       aes(x = HealthGen, y = BPSysAve, fill = HealthGen)) +
+  geom_boxplot(alpha = 0.8) +
+  scale_fill_manual(values = c("#E69F00", "#56B4E9", "#009E73",
+                                "#0072B2", "#D55E00"),
+                    guide = "none") +
+  theme_bw(base_size = 14)
+```
+
+`guide = "none"` removes the legend — when the x-axis already shows the groups,
+a legend is redundant.
+
+## Exercise 2.1: Apply colors to a two-group plot
+
+The chunk below compares BMI by `Gender`. Add `scale_fill_manual()` with
+two Okabe-Ito colors of your choice:
+
+```{r}
+#| label: ex-2-1
+#| fig-width: 6
+#| fig-height: 4
+
+ggplot(nhanes.samp %>% filter(!is.na(Gender), !is.na(BMI)),
+       aes(x = Gender, y = BMI, fill = Gender)) +
+  geom_boxplot(alpha = 0.8) +
+  scale_fill_manual(values = c(___, ___),   # fill in two Okabe-Ito hex codes
+                    guide = "none") +
+  theme_bw(base_size = 14)
+```
+
+## `scale_color_manual()` — For points and lines
+
+When you map to `color` (rather than `fill`), use `scale_color_manual()`:
+
+```{r}
+#| label: color-manual-demo
+#| fig-width: 7
+#| fig-height: 4
+
+ggplot(nhanes.samp %>% filter(!is.na(Gender), !is.na(BMI), !is.na(BPSysAve)),
+       aes(x = BMI, y = BPSysAve, color = Gender)) +
+  geom_point(alpha = 0.5, size = 1.5) +
+  scale_color_manual(values = c("#E69F00", "#0072B2")) +
+  theme_bw(base_size = 14)
+```
+
+## Exercise 2.2: Color a scatterplot
+
+Create a scatterplot of `Age` (x) vs `BPSysAve` (y), colored by `HealthGen`.
+Apply Okabe-Ito colors. You'll need five colors since `HealthGen` has five levels:
+
+```{r}
+#| label: ex-2-2
+#| fig-width: 7
+#| fig-height: 4
+
+ggplot(nhanes.samp %>% filter(!is.na(HealthGen), !is.na(Age), !is.na(BPSysAve)),
+       aes(x = ___, y = ___, color = ___)) +
+  geom_point(alpha = 0.5, size = 1.5) +
+  scale_color_manual(values = c(___, ___, ___, ___, ___)) +
+  theme_bw(base_size = 14)
+```
+
+---
+
+# Part 3: Axes and Scales
+
+## `scale_y_continuous()`
+
+Use `scale_y_continuous()` (or `scale_x_continuous()`) to control the range,
+tick positions, and label format of a continuous axis:
+
+```{r}
+#| label: scale-demo
+#| fig-width: 7
+#| fig-height: 4
+
+ggplot(nhanes.samp %>% filter(!is.na(HealthGen), !is.na(BPSysAve)),
+       aes(x = HealthGen, y = BPSysAve, fill = HealthGen)) +
+  geom_boxplot(alpha = 0.8) +
+  scale_fill_manual(values = c("#E69F00", "#56B4E9", "#009E73",
+                                "#0072B2", "#D55E00"),
+                    guide = "none") +
+  scale_y_continuous(
+    limits = c(70, 180),
+    breaks = seq(80, 180, by = 20),
+    labels = scales::number_format(accuracy = 1)
+  ) +
+  theme_bw(base_size = 14)
+```
+
+## Formatting options from `scales`
+
+The `labels` argument accepts a formatting function. The most useful ones:
+
+```{r}
+#| label: scale-labels-demo
+#| eval: false
+
+# Continuous numbers — accuracy controls decimal places
+scale_y_continuous(labels = scales::number_format(accuracy = 1))   # "130"
+scale_y_continuous(labels = scales::number_format(accuracy = 0.1)) # "130.0"
+
+# Percentages — for axes that represent proportions
+scale_y_continuous(labels = scales::percent_format(accuracy = 1))  # "40%"
+scale_y_continuous(labels = scales::percent_format(accuracy = 0.1))# "40.4%"
+```
+
+## Exercise 3.1: Format the axes on a histogram
+
+The chunk below creates a histogram of BMI. Add `scale_x_continuous()` to:
+
+1. Set `limits` to `c(10, 70)`
+2. Set `breaks` to tick marks every 10 units: `seq(10, 70, by = 10)`
+3. Format labels with `scales::number_format(accuracy = 1)`
+
+```{r}
+#| label: ex-3-1
+#| fig-width: 7
+#| fig-height: 4
+
+ggplot(nhanes.samp %>% filter(!is.na(BMI)),
+       aes(x = BMI)) +
+  geom_histogram(bins = 25, fill = "#0072B2", color = "white") +
+  scale_x_continuous(
+    limits = ___,
+    breaks = ___,
+    labels = ___
+  ) +
+  theme_bw(base_size = 14)
+```
+
+## Exercise 3.2: Percent axis
+
+The chunk below creates a bar chart showing proportions. Add
+`scale_y_continuous()` to format the y-axis as percentages:
+
+```{r}
+#| label: ex-3-2
+#| fig-width: 7
+#| fig-height: 4
+
+nhanes.samp %>%
+  filter(!is.na(HealthGen)) %>%
+  count(HealthGen) %>%
+  mutate(prop = n / sum(n)) %>%
+  ggplot(aes(x = HealthGen, y = prop, fill = HealthGen)) +
+  geom_col() +
+  scale_fill_manual(values = c("#E69F00", "#56B4E9", "#009E73",
+                                "#0072B2", "#D55E00"),
+                    guide = "none") +
+  scale_y_continuous(labels = ___) +   # format as percentages
+  theme_bw(base_size = 14)
+```
+
+---
+
+# Part 4: Labels Done Well
+
+## `labs()` reference
+
+`labs()` accepts named arguments for every aesthetic in your plot, plus
+`title`, `subtitle`, and `caption`:
+
+```{r}
+#| label: labs-demo
+#| fig-width: 7
+#| fig-height: 4.5
+
+ggplot(nhanes.samp %>% filter(!is.na(HealthGen), !is.na(BPSysAve)),
+       aes(x = HealthGen, y = BPSysAve, fill = HealthGen)) +
+  geom_boxplot(alpha = 0.8) +
+  scale_fill_manual(values = c("#E69F00", "#56B4E9", "#009E73",
+                                "#0072B2", "#D55E00"),
+                    guide = "none") +
+  scale_y_continuous(labels = scales::number_format(accuracy = 1)) +
+  labs(
+    title    = "Systolic blood pressure increases with poorer self-reported health",
+    subtitle = "NHANES sample adults (n = 200)",
+    x        = "Self-Reported Health Status",
+    y        = "Systolic Blood Pressure (mmHg)",
+    caption  = "Data: NHANES sample via oibiostat package"
+  ) +
+  theme_bw(base_size = 14) +
+  theme(plot.title = element_text(face = "bold"))
+```
+
+## What makes a good title?
+
+State the **finding**, not the variable name:
+
+| ❌ Variable name | ✅ Finding |
+|---|---|
+| "BMI by Education" | "BMI is lower in more educated adults" |
+| "BPSysAve by HealthGen" | "Blood pressure rises with poorer self-reported health" |
+| "Age Distribution" | "The sample skews middle-aged, with few adults over 65" |
+
+For homework, a clear descriptive title is fine. For presentations and manuscripts,
+try to state what the plot actually shows.
+
+## Exercise 4.1: Write good labels
+
+The chunk below has a complete plot but poor labels. Replace all four `___`
+placeholders with informative labels. Write the axis labels with units:
+
+```{r}
+#| label: ex-4-1
+#| fig-width: 7
+#| fig-height: 4
+
+ggplot(nhanes.samp %>% filter(!is.na(Gender), !is.na(BMI)),
+       aes(x = Gender, y = BMI, fill = Gender)) +
+  geom_boxplot(alpha = 0.8) +
+  scale_fill_manual(values = c("#E69F00", "#0072B2"), guide = "none") +
+  labs(
+    title    = "___",
+    subtitle = "NHANES sample adults (n = 200)",
+    x        = "___",
+    y        = "___",
+    caption  = "___"
+  ) +
+  theme_bw(base_size = 14) +
+  theme(plot.title = element_text(face = "bold"))
+```
+
+---
+
+# Part 5: Annotate
+
+## Reference lines with `geom_hline()`
+
+`geom_hline()` adds a horizontal line at a specific y-value. This is useful
+for clinical thresholds, benchmarks, or group means:
+
+```{r}
+#| label: hline-demo
+#| fig-width: 7
+#| fig-height: 4.5
+
+ggplot(nhanes.samp %>% filter(!is.na(HealthGen), !is.na(BPSysAve)),
+       aes(x = HealthGen, y = BPSysAve, fill = HealthGen)) +
+  geom_boxplot(alpha = 0.8) +
+  geom_hline(yintercept = 130, linetype = "dashed",
+             color = "grey40", linewidth = 0.8) +
+  scale_fill_manual(values = c("#E69F00", "#56B4E9", "#009E73",
+                                "#0072B2", "#D55E00"),
+                    guide = "none") +
+  scale_y_continuous(labels = scales::number_format(accuracy = 1)) +
+  labs(x = "Self-Reported Health Status", y = "Systolic Blood Pressure (mmHg)") +
+  theme_bw(base_size = 14)
+```
+
+## Text annotation with `annotate()`
+
+`annotate("text")` places a text label at a specific location in data coordinates:
+
+```{r}
+#| label: annotate-demo
+#| fig-width: 7
+#| fig-height: 4.5
+
+ggplot(nhanes.samp %>% filter(!is.na(HealthGen), !is.na(BPSysAve)),
+       aes(x = HealthGen, y = BPSysAve, fill = HealthGen)) +
+  geom_boxplot(alpha = 0.8) +
+  geom_hline(yintercept = 130, linetype = "dashed",
+             color = "grey40", linewidth = 0.8) +
+  annotate("text",
+           x     = 1,
+           y     = 134,
+           label = "Hypertension threshold (130 mmHg)",
+           hjust = 0,
+           size  = 3.5,
+           color = "grey30") +
+  scale_fill_manual(values = c("#E69F00", "#56B4E9", "#009E73",
+                                "#0072B2", "#D55E00"),
+                    guide = "none") +
+  scale_y_continuous(labels = scales::number_format(accuracy = 1)) +
+  labs(x = "Self-Reported Health Status", y = "Systolic Blood Pressure (mmHg)") +
+  theme_bw(base_size = 14)
+```
+
+::: {.callout-tip}
+Positions in `annotate()` use **data coordinates**. Set `x` to match your x-axis
+range and `y` to match your y-axis range. For a discrete x-axis, the positions
+are 1, 2, 3, ... for each factor level.
+:::
+
+## Exercise 5.1: Add a reference line to a histogram
+
+The chunk below shows BMI distribution. Add:
+
+1. A vertical reference line at BMI = 30 (obesity threshold) using `geom_vline()`
+2. An annotation labeling it "Obesity threshold (BMI = 30)"
+
+::: {.callout-tip}
+For a vertical line use `geom_vline(xintercept = ...)`. The matching annotation
+function is `annotate("text", x = ..., y = ...)` — put the y position near the
+top of the histogram (around `y = 25` should work).
+:::
+
+```{r}
+#| label: ex-5-1
+#| fig-width: 7
+#| fig-height: 4
+
+ggplot(nhanes.samp %>% filter(!is.na(BMI)), aes(x = BMI)) +
+  geom_histogram(bins = 25, fill = "#0072B2", color = "white") +
+  geom_vline(xintercept = ___, linetype = "dashed",
+             color = "grey40", linewidth = 0.8) +
+  annotate("text",
+           x     = ___,
+           y     = ___,
+           label = "Obesity threshold (BMI = 30)",
+           hjust = ___,
+           size  = 3.5,
+           color = "grey30") +
+  labs(title = "Distribution of BMI in the NHANES Sample",
+       x = "BMI (kg/m²)", y = "Count") +
+  theme_bw(base_size = 14) +
+  theme(plot.title = element_text(face = "bold"))
+```
+
+---
+
+# Part 6: Putting It All Together
+
+## The full polishing workflow
+
+Here is the complete before/after side by side. The code below shows the fully
+polished version. Compare it to the bare default at the top of this document:
+
+**Before:**
+
+```{r}
+#| label: before-final
+#| fig-width: 7
+#| fig-height: 4
+
+ggplot(nhanes.samp, aes(x = HealthGen, y = BPSysAve)) +
+  geom_boxplot()
+```
+
+**After:**
+
+```{r}
+#| label: after-final
+#| fig-width: 7
+#| fig-height: 5
+
+ggplot(nhanes.samp %>% filter(!is.na(HealthGen), !is.na(BPSysAve)),
+       aes(x = HealthGen, y = BPSysAve, fill = HealthGen)) +
+  geom_boxplot(alpha = 0.85, outlier.shape = 21) +
+  geom_hline(yintercept = 130, linetype = "dashed",
+             color = "grey40", linewidth = 0.8) +
+  annotate("text", x = 1, y = 134,
+           label = "Hypertension threshold (130 mmHg)",
+           hjust = 0, size = 3.5, color = "grey30") +
+  scale_fill_manual(
+    values = c("#E69F00", "#56B4E9", "#009E73", "#0072B2", "#D55E00"),
+    guide  = "none"
+  ) +
+  scale_y_continuous(
+    labels = scales::number_format(accuracy = 1),
+    limits = c(75, 180),
+    breaks = seq(80, 180, by = 20)
+  ) +
+  labs(
+    title    = "Systolic blood pressure increases with poorer self-reported health",
+    subtitle = "NHANES sample adults (n = 200)",
+    x        = "Self-Reported Health Status",
+    y        = "Systolic Blood Pressure (mmHg)",
+    caption  = "Data: NHANES sample via oibiostat package."
+  ) +
+  theme_bw(base_size = 14) +
+  theme(
+    plot.title       = element_text(face = "bold"),
+    panel.grid.minor = element_blank()
+  )
+```
+
+The code grew, but every line is doing something specific. That's the key —
+deliberate choices, not decorative ones.
+
+---
+
+# Summary
+
+In this module you practiced:
+
+| Skill | What you learned |
+|-------|-----------------|
+| Themes | `theme_bw()`, `theme_classic()`, `theme_minimal()`; `theme()` for fine control |
+| Colors | Okabe-Ito palette; `scale_fill_manual()` and `scale_color_manual()` |
+| Axes | `scale_x/y_continuous()` with `limits`, `breaks`, and `labels` |
+| Labels | `labs()` with title, subtitle, x, y, caption |
+| Annotate | `geom_hline()` / `geom_vline()`; `annotate("text")` |
+
+**The key principle:**
+
+> A plot that requires the reader to mentally decode it has failed. Every element either communicates something, or it is visual noise.
+
+---
+
+# Your Turn: Full Exercise
+
+Choose a different variable pair from `nhanes.samp` and produce a polished
+plot that incorporates all five skills from this module. Run `glimpse(nhanes.samp)`
+to browse the available variables.
+
+Requirements:
+
+1. Use a non-default theme with at least one `theme()` customization
+2. Apply Okabe-Ito colors to at least one mapped aesthetic
+3. Format at least one axis with `scale_x/y_continuous()`
+4. Write a complete `labs()` with title, subtitle, x, y, and caption
+5. Add at least one reference line or text annotation
+
+```{r}
+#| label: your-turn
+#| fig-width: 8
+#| fig-height: 5
+
+# Your code here
+
+```
+
+Describe what your plot shows in 1–2 sentences:
+
+> [Your interpretation here]

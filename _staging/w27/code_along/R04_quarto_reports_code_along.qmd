@@ -1,0 +1,340 @@
+---
+title: "R04: Reproducible Reports in Quarto"
+subtitle: "BMSC 620 | Code-along"
+author: "Your Name Here"
+date: today
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    number-sections: true
+    theme: flatly
+    self-contained: true
+    code-fold: false
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup
+#| include: false
+
+# Load packages
+library(tidyverse)
+library(oibiostat)
+library(scales)
+
+# Load data
+data("nhanes.samp")
+```
+
+# Introduction
+
+This document is your companion for R04. Work through each section
+alongside the lecture slides. The goal is to end up with a document where
+**no numbers are hardcoded in your prose** — everything comes directly from R.
+
+By the end of this document you will have practiced:
+
+- Reading and modifying YAML headers
+- Using chunk options to control output
+- Inserting R results into prose with inline R
+
+---
+
+# Part 1: The YAML Header
+
+## What the YAML at the top of this file is doing
+
+Look at the YAML header at the very top of this document. Let's walk through
+each field:
+
+- `title` and `subtitle` — appear at the top of your rendered document
+- `author` — **change this to your name now**
+- `date: today` — Quarto automatically fills in today's date when you render
+- `format: html` — we're producing an HTML document
+- The options nested under `html:` control the appearance:
+  - `toc: true` adds the table of contents you can see on the left
+  - `theme: flatly` is one of many [Bootswatch themes](https://bootswatch.com/)
+  - `self-contained: true` bundles everything into one file
+- `execute:` sets defaults for all code chunks in this document
+
+## Exercise 1.1: Modify the YAML
+
+Try changing `theme: flatly` to one of these options and re-render to see
+the difference:
+
+- `cosmo`
+- `journal`  
+- `lumen`
+- `sandstone`
+
+::: {.callout-tip}
+Re-render with **Cmd/Ctrl + Shift + K** or the Render button at the top of RStudio.
+:::
+
+## Exercise 1.2: Add a table of contents depth
+
+Currently `toc-depth: 2` shows two levels of headings in the TOC. Change it
+to `3` and re-render. Notice that the subsection headings now appear in the TOC.
+
+---
+
+# Part 2: Chunk Options
+
+## The `echo` option
+
+This chunk has `echo: true` (the default). You can see both the code and the output:
+
+```{r}
+#| label: echo-true-example
+#| echo: true
+
+nhanes.samp %>% 
+  summarise(
+    n        = n(),
+    mean_bmi = mean(BMI, na.rm = TRUE) %>% round(1),
+    sd_bmi   = sd(BMI, na.rm = TRUE) %>% round(1)
+  )
+```
+
+Now change `echo: true` to `echo: false` and re-render. The table still
+appears, but the code is hidden.
+
+## The `eval` option
+
+This chunk will **display** the code but **not run it** because `eval: false`.
+Try removing the option and re-rendering — you'll get an error because
+`install.packages()` shouldn't run inside a document.
+
+```{r}
+#| label: no-eval-example
+#| eval: false
+
+# This is shown but not executed
+install.packages("scales")
+```
+
+## The `include` option
+
+The setup chunk at the very top of this document uses `include: false`. That
+means the chunk runs (loading our packages and data) but nothing from it
+appears in the output — no code, no messages, nothing.
+
+This is the standard approach for your setup chunk.
+
+## Exercise 2.1: Figure chunk options
+
+The chunk below creates a histogram. Modify it to:
+
+1. Add a meaningful label (it should start with `fig-`)
+2. Set `fig-width: 7` and `fig-height: 4`
+3. Add a caption using `fig-cap`
+
+```{r}
+#| label: fig-bmi-distribution
+#| fig-width: 7
+#| fig-height: 4
+#| fig-cap: "Distribution of BMI in the NHANES sample (n = 200)"
+
+ggplot(nhanes.samp, aes(x = BMI)) +
+  geom_histogram(bins = 30, fill = "#0072B2", color = "white") +
+  labs(
+    x = "BMI (kg/m²)",
+    y = "Count"
+  ) +
+  theme_bw()
+```
+
+## Exercise 2.2: Your turn — add a figure
+
+Create a new chunk below that plots the distribution of `Age` in `nhanes.samp`.
+Add appropriate chunk options including a label, dimensions, and caption.
+
+```{r}
+#| label: fig-age-distribution
+#| fig-width: 7
+#| fig-height: 4
+#| fig-cap: "YOUR CAPTION HERE"
+
+# Your code here
+
+```
+
+---
+
+# Part 3: Inline R
+
+## The basic idea
+
+Inline R lets you write R expressions directly in your prose. The syntax is:
+
+`` `r '\x60r your_expression_here\x60'` ``
+
+For example, the NHANES sample has `` `r '\x60r nrow(nhanes.samp)\x60'` `` 
+participants, which renders as: the NHANES sample has `r nrow(nhanes.samp)` participants.
+
+## The smart workflow: compute then report
+
+Rather than putting complex expressions inline, compute your values in a
+hidden chunk first, then just reference the stored objects in your prose.
+
+```{r}
+#| label: compute-summary-stats
+#| include: false
+
+# Compute everything here
+n        <- nrow(nhanes.samp)
+m_age    <- mean(nhanes.samp$Age,    na.rm = TRUE) %>% round(1)
+sd_age   <- sd(nhanes.samp$Age,      na.rm = TRUE) %>% round(1)
+m_bmi    <- mean(nhanes.samp$BMI,    na.rm = TRUE) %>% round(1)
+sd_bmi   <- sd(nhanes.samp$BMI,      na.rm = TRUE) %>% round(1)
+pct_ow   <- scales::percent(mean(nhanes.samp$BMI >= 25, na.rm = TRUE),
+             accuracy = 0.1)
+```
+
+Now we can write a clean results paragraph. Here is the template — **fill in
+the blanks with inline R references to the objects above:**
+
+> The NHANES sample included [HOW MANY?] participants. The mean age was
+> [MEAN?] years (SD = [SD?]). Mean BMI was [MEAN?] kg/m²
+> (SD = [SD?]). Approximately [PCT?] of participants had a BMI ≥ 25.
+
+Here is what it looks like once filled in:
+
+The NHANES sample included `r n` participants. The mean age was `r m_age`
+years (SD = `r sd_age`). Mean BMI was `r m_bmi` kg/m² (SD = `r sd_bmi`).
+Approximately `r pct_ow` of participants had a BMI ≥ 25.
+
+Notice: **not a single number was typed manually.**
+
+## The `scales` package for formatting
+
+The `scales` package formats values directly into strings — much cleaner than
+`round()` combined with `paste0()`. Three functions cover most use cases:
+
+```{r}
+#| label: scales-examples
+
+# Continuous numbers — accuracy controls decimal places
+scales::number(26.666, accuracy = 0.1)   # "26.7"
+scales::number(26.666, accuracy = 0.01)  # "26.67"
+
+# Percentages — accuracy controls decimal places
+scales::percent(0.6042, accuracy = 0.1)  # "60.4%"
+scales::percent(0.6042, accuracy = 1)    # "60%"
+
+# P-values — automatically handles < 0.001
+scales::pvalue(0.0003)   # "< 0.001"
+scales::pvalue(0.047)    # "0.047"
+scales::pvalue(0.1)      # "0.1"
+```
+
+The `accuracy` argument is how you control rounding — think of it as "round to
+the nearest [accuracy]". So `accuracy = 0.1` gives one decimal place,
+`accuracy = 0.01` gives two.
+
+::: {.callout-tip}
+`scales::pvalue()` is especially useful once you're reporting test results in
+prose — it handles the `< 0.001` case automatically so you never have to write
+that logic yourself.
+:::
+
+## Exercise 3.1: Write your own results paragraph
+
+Using the `nhanes.samp` data, compute and report (using inline R) the
+following in a short paragraph:
+
+- Sample size
+- Mean and SD of `SBP` (systolic blood pressure)
+- Percentage of participants with `SBP` > 130
+
+```{r}
+#| label: exercise-compute
+#| include: false
+
+# Compute your values here
+n_ex    <- nrow(nhanes.samp)
+m_sbp   <- ___
+sd_sbp  <- ___
+pct_hbp <- ___
+```
+
+Write your paragraph here, using inline R to reference your computed values:
+
+> [Write your paragraph here]
+
+---
+
+# Part 4: Putting It Together — A Complete Example
+
+The chunk below computes a grouped summary. The prose below it reports the
+results using inline R — no numbers typed manually.
+
+```{r}
+#| label: compute-sex-summary
+#| include: false
+
+sex_summary <- nhanes.samp %>% 
+  filter(!is.na(Gender)) %>%
+  group_by(Gender) %>%
+  summarise(
+    n      = n(),
+    m_bmi  = mean(BMI, na.rm = TRUE),
+    sd_bmi = sd(BMI, na.rm = TRUE),
+    .groups = "drop"
+  ) %>% 
+  mutate(m_bmi = scales::number(m_bmi, accuracy = 0.1), 
+         sd_bmi = scales::number(sd_bmi, accuracy = 0.1))
+
+# Pull individual values for inline reporting
+n_male    <- sex_summary %>% filter(Gender == "male")   %>% pull(n)
+n_female  <- sex_summary %>% filter(Gender == "female") %>% pull(n)
+bmi_male  <- sex_summary %>% filter(Gender == "male")   %>% pull(m_bmi)
+bmi_female<- sex_summary %>% filter(Gender == "female") %>% pull(m_bmi)
+```
+
+The sample included `r n_male` male and `r n_female` female participants.
+Mean BMI was `r bmi_male` kg/m² in males and `r bmi_female` kg/m² in
+females.
+
+If the data changed and we re-rendered, every number in that paragraph would
+update automatically.
+
+---
+
+# Summary
+
+In this module you practiced:
+
+| Skill | What you learned |
+|-------|-----------------|
+| YAML | `title`, `author`, `date`, `format`, `execute`, output options |
+| Chunk options | `echo`, `eval`, `include`, `fig-*` options, `label` |
+| Inline R | Backtick-r syntax, compute-then-report workflow, `scales` formatting |
+
+**The key principle:**
+
+> If a number in your prose came from an analysis, it should come from R.
+
+---
+
+# Your Turn: Full Exercise
+
+Using `nhanes.samp`, write a short (3–5 sentence) results paragraph that
+reports at least **four** statistics using inline R. Use a hidden chunk to
+compute everything first. Choose variables that interest you.
+
+```{r}
+#| label: final-exercise-compute
+#| include: false
+
+# Your computations here
+
+```
+
+Write your paragraph here:
+
+> [Your results paragraph]

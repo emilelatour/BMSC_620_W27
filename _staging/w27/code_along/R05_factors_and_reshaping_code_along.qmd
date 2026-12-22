@@ -1,0 +1,545 @@
+---
+title: "R05: Factors and Reshaping Data"
+subtitle: "BMSC 620 | Code-along"
+author: "Your Name Here"
+date: today
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    number-sections: true
+    theme: flatly
+    self-contained: true
+    code-fold: false
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup
+#| include: false
+
+# Load packages
+library(tidyverse)
+library(oibiostat)
+
+# Load data
+data("nhanes.samp")
+```
+
+# Introduction
+
+This document is your companion for R05. Work through each section
+alongside the lecture slides. The goal is to get comfortable with two skills
+that come up constantly: **controlling how R handles categorical variables**
+and **reshaping data between wide and long formats**.
+
+By the end of this document you will have practiced:
+
+- Converting characters to factors with meaningful level orders
+- Using `forcats` functions to reorder and rename factor levels
+- Recognizing wide vs. long data
+- Using `pivot_longer()` and `pivot_wider()` to reshape data
+
+---
+
+# Part 1: What Is a Factor?
+
+## Character vs. Factor
+
+Let's look at `HealthGen` (self-reported general health) in the NHANES data.
+First, we'll convert it to a character so we can see what happens when R
+doesn't know about the natural ordering:
+
+```{r}
+#| label: strip-factor
+
+nhanes.samp <- nhanes.samp %>%
+  mutate(HealthGen = as.character(HealthGen))
+
+class(nhanes.samp$HealthGen)
+```
+
+Now see what happens when we plot it:
+
+```{r}
+#| label: alpha-plot
+#| fig-width: 7
+#| fig-height: 4
+
+nhanes.samp %>%
+  filter(!is.na(HealthGen)) %>%
+  ggplot(aes(x = HealthGen)) +
+  geom_bar(fill = "#0072B2") +
+  labs(x = "Health Rating", y = "Count") +
+  theme_bw()
+```
+
+The categories are in alphabetical order — "Excellent" comes before "Fair"
+which comes before "Good." That doesn't reflect the natural ordering of health
+ratings at all.
+
+When we convert to a factor with `factor()`, R defaults to alphabetical levels:
+
+```{r}
+#| label: default-factor
+
+health_factor <- factor(nhanes.samp$HealthGen)
+levels(health_factor)
+```
+
+To fix this, we need to specify the levels ourselves.
+
+## Exercise 1.1: Create a factor with meaningful levels
+
+The `HealthGen` variable has five categories representing health ratings from
+best to worst. Use `unique()` to find the exact level names, then fill in
+the blanks to create the factor in a meaningful order (best to worst):
+
+::: {.callout-tip}
+Run `unique(nhanes.samp$HealthGen)` to see the exact strings — you need to
+match them exactly, including capitalization.
+:::
+
+```{r}
+#| label: ex-1-1
+
+# First, check what the levels are called
+unique(nhanes.samp$HealthGen)
+
+# Now create the factor in order from best to worst
+nhanes.samp <- nhanes.samp %>%
+  mutate(
+    HealthGen = factor(HealthGen,
+                       levels = c(___,
+                                  ___,
+                                  ___,
+                                  ___,
+                                  ___))
+  )
+
+# Check your work
+levels(nhanes.samp$HealthGen)
+```
+
+## Exercise 1.2: Clean up a label
+
+One of the level names isn't very readable. Use the `labels` argument in
+`factor()` to rename it to something cleaner. Fill in the blanks:
+
+```{r}
+#| label: ex-1-2
+
+nhanes.samp <- nhanes.samp %>%
+  mutate(
+    HealthGen = factor(HealthGen,
+                       levels = c("Excellent", "Vgood", "Good", "Fair", "Poor"),
+                       labels = c("Excellent", ___, "Good", "Fair", "Poor"))
+  )
+
+# Verify the levels
+levels(nhanes.samp$HealthGen)
+```
+
+Now re-make the bar chart from above. You can use the same plotting code — the
+only thing that changed is the factor:
+
+```{r}
+#| label: ex-1-2-plot
+#| fig-width: 7
+#| fig-height: 4
+
+nhanes.samp %>%
+  filter(!is.na(HealthGen)) %>%
+  ggplot(aes(x = ________)) +  # What variable goes here now?
+  geom_bar(fill = "#0072B2") +
+  theme_bw()
+
+```
+
+## Exercise 1.3: Convert `Gender` to a factor and set a reference level
+
+`Gender` is already a factor in the dataset. Check its current levels:
+
+```{r}
+#| label: ex-1-3-check
+
+class(nhanes.samp$Gender)
+levels(nhanes.samp$Gender)
+```
+
+The first level is the **reference category** in any regression model. Use
+`fct_relevel()` to make `"female"` the reference level:
+
+```{r}
+#| label: ex-1-3
+
+nhanes.samp <- nhanes.samp %>%
+  mutate(Gender = fct_relevel(Gender, ___))
+
+# Verify: "female" should now be first
+levels(nhanes.samp$Gender)
+```
+
+::: {.callout-note}
+This will matter when we get to logistic regression later in the course — the
+reference level determines what the model coefficients are compared against.
+:::
+
+---
+
+# Part 2: The `forcats` Package
+
+## Education is already a factor
+
+Unlike `HealthGen`, `Education` was already set up as a factor with reasonable
+levels in the dataset:
+
+```{r}
+#| label: edu-check
+
+class(nhanes.samp$Education)
+levels(nhanes.samp$Education)
+```
+
+But we might want to reorder it for a specific plot, or rename levels for
+cleaner labels. That's what `forcats` is for.
+
+## `fct_relevel()` — Manual reordering
+
+`fct_relevel()` moves levels to a new position. By default it moves them to
+the front:
+
+```{r}
+#| label: relevel-demo
+
+# Move "College Grad" to the first position
+nhanes.samp %>%
+  mutate(Education = fct_relevel(Education, "College Grad")) %>%
+  pull(Education) %>%
+  levels()
+```
+
+Use `after = Inf` to move a level to the end instead:
+
+```{r}
+#| label: relevel-after-demo
+
+nhanes.samp %>%
+  mutate(Education = fct_relevel(Education, "College Grad", after = Inf)) %>%
+  pull(Education) %>%
+  levels()
+```
+
+## `fct_reorder()` — Data-driven reordering
+
+`fct_reorder()` reorders levels by a summary statistic of another variable.
+This is powerful for making plots more readable:
+
+```{r}
+#| label: reorder-demo
+#| fig-width: 7
+#| fig-height: 4
+
+nhanes.samp %>%
+  filter(!is.na(Education), !is.na(BMI)) %>%
+  mutate(Education = fct_reorder(Education, BMI, .fun = median)) %>%
+  ggplot(aes(x = Education, y = BMI)) +
+  geom_boxplot(fill = "#0072B2", alpha = 0.7) +
+  labs(x = "Education level", y = "BMI (kg/m²)") +
+  theme_bw()
+```
+
+The boxes are now ordered by their median BMI, making comparisons much easier
+to see.
+
+## Exercise 2.1: Reorder `HealthGen` by a summary statistic
+
+Create a boxplot of `Age` by `HealthGen`, with the health categories ordered
+by **median age**. Fill in the blanks:
+
+```{r}
+#| label: ex-2-1
+#| fig-width: 7
+#| fig-height: 4
+
+nhanes.samp %>%
+  filter(!is.na(HealthGen), !is.na(Age)) %>%
+  mutate(HealthGen = fct_reorder(___, ___, .fun = ___)) %>%
+  ggplot(aes(x = HealthGen, y = Age)) +
+  geom_boxplot(fill = "#0072B2", alpha = 0.7) +
+  labs(x = "Health Rating", y = "Age (years)") +
+  theme_bw()
+```
+
+## Exercise 2.2: Rename levels with `fct_recode()`
+
+The `Education` levels use abbreviated names. Use `fct_recode()` to create
+cleaner labels and then make a bar chart. Fill in the blanks:
+
+```{r}
+#| label: ex-2-2
+#| fig-width: 7
+#| fig-height: 4
+
+nhanes.samp %>%
+  filter(!is.na(Education)) %>%
+  mutate(
+    Education = fct_recode(Education,
+                           "Some HS" = ___,
+                           "HS Grad" = ___,
+                           "College" = ___)
+  ) %>%
+  ggplot(aes(x = Education)) +
+  geom_bar(fill = "#0072B2") +
+  labs(x = "Education level", y = "Count") +
+  theme_bw()
+```
+
+::: {.callout-tip}
+Remember: the syntax is `"new name" = "old name"`. Check `levels(nhanes.samp$Education)` 
+if you need to see the exact current level names.
+:::
+
+---
+
+# Part 3: Wide vs. Long Data
+
+## Wide format
+
+Most data you encounter looks like this — one row per subject, with different
+measurements in separate columns:
+
+```{r}
+#| label: wide-demo
+
+nhanes_wide <- nhanes.samp %>%
+  select(ID, Age, BMI, BPSysAve, BPDiaAve) %>%
+  head(5)
+
+nhanes_wide
+```
+
+This is easy to read, but it makes certain tasks in R (especially plotting
+multiple variables on the same axis) difficult.
+
+## Long format
+
+In long format, each measurement is its own row:
+
+```{r}
+#| label: long-demo
+
+nhanes_long <- nhanes_wide %>%
+  pivot_longer(
+    cols = c(Age, BMI, BPSysAve, BPDiaAve),
+    names_to = "measure",
+    values_to = "value"
+  )
+
+nhanes_long
+```
+
+Same data, different shape. Each of the 5 subjects now has 4 rows (one per
+measurement), so we go from 5 rows to 20.
+
+## Exercise 3.1: Think about dimensions
+
+Before running any code, answer these questions:
+
+If we start with `nhanes.samp` (200 rows) and select `ID`, `BMI`, `BPSysAve`,
+and `BPDiaAve`, then pivot the three measurement columns longer:
+
+1. How many rows will the result have? **[YOUR ANSWER]**
+2. How many columns will the result have? **[YOUR ANSWER]**
+3. Why does the number of rows change by that factor? **[YOUR ANSWER]**
+
+Now check your answers:
+
+```{r}
+#| label: ex-3-1
+
+nhanes.samp %>%
+  select(ID, BMI, BPSysAve, BPDiaAve) %>%
+  pivot_longer(
+    cols = c(BMI, BPSysAve, BPDiaAve),
+    names_to = "measurement",
+    values_to = "value"
+  ) %>%
+  dim()
+```
+
+::: {.callout-note}
+The number of rows = original rows × number of columns pivoted. Each subject
+gets one row for each measurement that was stacked. The columns go from 4
+(ID + 3 measurements) to 3 (ID + name column + value column).
+:::
+
+---
+
+# Part 4: Pivoting
+
+## `pivot_longer()` — Wide to long
+
+`pivot_longer()` has three key arguments:
+
+```{r}
+#| label: pivot-longer-annotated
+
+nhanes.samp %>%
+  select(ID, BMI, BPSysAve, BPDiaAve) %>%
+  head(4) %>%
+  pivot_longer(
+    cols = c(BMI, BPSysAve, BPDiaAve),  # which columns to stack
+    names_to = "measurement",             # name for the new "names" column
+    values_to = "value"                   # name for the new "values" column
+  )
+```
+
+## `pivot_wider()` — Long to wide
+
+`pivot_wider()` does the reverse with two key arguments:
+
+```{r}
+#| label: pivot-wider-annotated
+
+# First make some long data
+nhanes_long_example <- nhanes.samp %>%
+  select(ID, BMI, BPSysAve, BPDiaAve) %>%
+  head(4) %>%
+  pivot_longer(
+    cols = c(BMI, BPSysAve, BPDiaAve),
+    names_to = "measurement",
+    values_to = "value"
+  )
+
+# Now spread it back to wide
+nhanes_long_example %>%
+  pivot_wider(
+    names_from = "measurement",   # which column has the new column names
+    values_from = "value"         # which column has the values
+  )
+```
+
+## Exercise 4.1: Pivot and plot
+
+The real payoff of `pivot_longer()` is that it lets you use `facet_wrap()` to
+make multiple plots in one call. Fill in the blanks to pivot `BMI`, `BPSysAve`,
+and `BPDiaAve` and create faceted histograms:
+
+```{r}
+#| label: ex-4-1
+#| fig-width: 9
+#| fig-height: 4
+
+nhanes.samp %>%
+  select(ID, ___, ___, ___) %>%
+  pivot_longer(
+    cols = c(___, ___, ___),
+    names_to = ___,
+    values_to = ___
+  ) %>%
+  ggplot(aes(x = value)) +
+  geom_histogram(bins = 30, fill = "#0072B2", color = "white") +
+  facet_wrap(~ measurement, scales = "free") +
+  labs(x = "Value", y = "Count") +
+  theme_bw()
+```
+
+## Exercise 4.2: Pivot a different set of variables
+
+Now try it on your own. Select `ID`, `Height`, and `Weight` from `nhanes.samp`,
+pivot to long format, and create faceted histograms. Write the full pipeline
+yourself:
+
+```{r}
+#| label: ex-4-2
+#| fig-width: 7
+#| fig-height: 4
+
+# Your code here
+
+```
+
+---
+
+# Part 5: Putting It Together
+
+## A combined example
+
+Here's the full workflow: pivot to long, then use factors to control the facet
+order. This combines both skills from today:
+
+```{r}
+#| label: combined-example
+#| fig-width: 9
+#| fig-height: 4
+
+nhanes.samp %>%
+  select(ID, BMI, BPSysAve, BPDiaAve) %>%
+  pivot_longer(
+    cols = c(BMI, BPSysAve, BPDiaAve),
+    names_to = "measurement",
+    values_to = "value"
+  ) %>%
+  mutate(
+    measurement = factor(measurement,
+                         levels = c("BPSysAve", "BPDiaAve", "BMI"),
+                         labels = c("Systolic BP", "Diastolic BP", "BMI"))
+  ) %>%
+  ggplot(aes(x = value)) +
+  geom_histogram(bins = 30, fill = "#0072B2", color = "white") +
+  facet_wrap(~ measurement, scales = "free") +
+  labs(x = "Value", y = "Count") +
+  theme_bw()
+```
+
+Notice how we used `factor()` with `labels` to give the facets clean,
+readable names — and `levels` to put them in a meaningful order (blood
+pressure measures together, then BMI).
+
+---
+
+# Summary
+
+In this module you practiced:
+
+| Skill | What you learned |
+|-------|-----------------|
+| Factors | `factor()` with `levels` and `labels`, `levels()` to inspect |
+| forcats | `fct_relevel()`, `fct_reorder()`, `fct_recode()` |
+| Wide vs. long | Recognizing the shape your tools expect |
+| Pivoting | `pivot_longer()` (3 arguments), `pivot_wider()` (2 arguments) |
+
+**The key principles:**
+
+> If your plot categories are in the wrong order, it's a factor problem.
+>
+> If `ggplot` wants your data in a different shape, pivot it.
+
+---
+
+# Your Turn: Full Exercise
+
+Choose **two or more** numeric variables from `nhanes.samp` that interest you
+(run `glimpse(nhanes.samp)` to browse the options). Then:
+
+1. Select your variables along with `ID` and one categorical variable
+2. Pivot the numeric variables to long format
+3. Use a factor to control the order or labels of the pivoted variable names
+4. Create a faceted plot
+
+```{r}
+#| label: final-exercise
+#| fig-width: 9
+#| fig-height: 5
+
+# Your code here
+
+```
+
+Describe what your plot shows in a sentence or two:
+
+> [Your interpretation here]

@@ -1,0 +1,527 @@
+---
+title: "R07: Tables and Formatted Output"
+subtitle: "BMSC 620 | Code-along"
+author: "Your Name Here"
+date: today
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    number-sections: true
+    theme: flatly
+    self-contained: true
+    code-fold: false
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup
+#| include: false
+
+# Load packages
+library(tidyverse)
+library(oibiostat)
+library(knitr)
+library(gt)
+library(gtsummary)
+
+# Load data
+data("nhanes.samp")
+
+# Clean up factor labels for readable tables
+nhanes.samp <- nhanes.samp %>%
+  mutate(
+    Gender    = factor(Gender, levels = c("female", "male"),
+                       labels = c("Female", "Male")),
+    HealthGen = factor(as.character(HealthGen),
+                       levels = c("Excellent", "Vgood", "Good", "Fair", "Poor"),
+                       labels = c("Excellent", "Very Good", "Good", "Fair", "Poor"))
+  )
+```
+
+::: {.callout-important}
+## Package installation
+
+This module uses two packages that may not be installed yet. If you get an
+error when loading `gt` or `gtsummary`, run the following in your console
+(not in a code chunk):
+
+```r
+install.packages("gt")
+install.packages("gtsummary")
+```
+
+Then re-run your setup chunk.
+:::
+
+# Introduction
+
+This document is your companion for R07. Work through each section
+alongside the lecture slides. The goal is to move from raw R output to tables
+you would actually include in a report or manuscript.
+
+By the end of this document you will have practiced:
+
+- Using `knitr::kable()` for quick clean tables
+- Building formatted tables with the `gt` package
+- Generating a Table 1 automatically with `gtsummary::tbl_summary()`
+
+---
+
+# Part 1: `knitr::kable()`
+
+## Raw output vs. a table
+
+Here is the same summary computed two ways. First, raw output:
+
+```{r}
+#| label: raw-output
+
+nhanes.samp %>%
+  group_by(Gender) %>%
+  summarise(
+    n    = n(),
+    mean = mean(BMI, na.rm = TRUE),
+    sd   = sd(BMI, na.rm = TRUE)
+  )
+```
+
+Now with `kable()`:
+
+```{r}
+#| label: kable-basic
+
+nhanes.samp %>%
+  group_by(Gender) %>%
+  summarise(
+    n    = n(),
+    mean = round(mean(BMI, na.rm = TRUE), 1),
+    sd   = round(sd(BMI, na.rm = TRUE), 1)
+  ) %>%
+  knitr::kable()
+```
+
+One function, instant improvement. The column names are still code names —
+we'll fix that next.
+
+## `kable()` with options
+
+Add `col.names`, `caption`, and `align` to go further:
+
+```{r}
+#| label: kable-options
+
+nhanes.samp %>%
+  group_by(Gender) %>%
+  summarise(
+    n    = n(),
+    mean = round(mean(BMI, na.rm = TRUE), 1),
+    sd   = round(sd(BMI, na.rm = TRUE), 1)
+  ) %>%
+  knitr::kable(
+    col.names = c("Sex", "N", "Mean BMI", "SD"),
+    caption   = "BMI by sex in the NHANES sample",
+    align     = c("l", "c", "c", "c")
+  )
+```
+
+## Exercise 1.1: A `kable()` frequency table
+
+The chunk below creates a frequency table of `HealthGen`. Use `knitr::kable()`
+to format it with readable column names, a caption, and left-aligned first column:
+
+```{r}
+#| label: ex-1-1
+
+nhanes.samp %>%
+  filter(!is.na(HealthGen)) %>%
+  count(HealthGen) %>%
+  mutate(percent = round(n / sum(n) * 100, 1)) %>%
+  knitr::kable(
+    col.names = c(___, ___, ___),
+    caption   = "___",
+    align     = c(___, ___, ___)
+  )
+```
+
+## Exercise 1.2: A grouped `kable()` table
+
+Build a summary table of `BPSysAve` (systolic blood pressure) grouped by
+`HealthGen`. Include n, mean, and SD. Format with `kable()`:
+
+```{r}
+#| label: ex-1-2
+
+nhanes.samp %>%
+  filter(!is.na(HealthGen), !is.na(BPSysAve)) %>%
+  group_by(___) %>%
+  summarise(
+    n    = n(),
+    mean = round(mean(___), 1),
+    sd   = round(sd(___), 1)
+  ) %>%
+  knitr::kable(
+    col.names = c("Health Status", "N", "Mean SBP (mmHg)", "SD"),
+    caption   = "Systolic blood pressure by self-reported health status"
+  )
+```
+
+---
+
+# Part 2: The `gt` Package
+
+## Your first `gt` table
+
+`gt()` works just like `kable()` — pipe a data frame into it:
+
+```{r}
+#| label: gt-basic
+
+nhanes.samp %>%
+  group_by(Gender) %>%
+  summarise(
+    n    = n(),
+    mean = round(mean(BMI, na.rm = TRUE), 1),
+    sd   = round(sd(BMI, na.rm = TRUE), 1)
+  ) %>%
+  gt()
+```
+
+On its own it looks similar to `kable()`. The power comes from adding layers.
+
+## Adding a title and column labels
+
+```{r}
+#| label: gt-title-labels
+
+nhanes.samp %>%
+  group_by(Gender) %>%
+  summarise(
+    n    = n(),
+    mean = round(mean(BMI, na.rm = TRUE), 1),
+    sd   = round(sd(BMI, na.rm = TRUE), 1)
+  ) %>%
+  gt() %>%
+  tab_header(
+    title    = "BMI by Sex",
+    subtitle = "NHANES sample (n = 200)"
+  ) %>%
+  cols_label(
+    Gender = "Sex",
+    n      = "N",
+    mean   = "Mean BMI",
+    sd     = "SD"
+  )
+```
+
+## Formatting numbers with `fmt_number()`
+
+Instead of `round()` before the table, use `fmt_number()` inside `gt`.
+This keeps your raw data intact and only formats at display time:
+
+```{r}
+#| label: gt-fmt-number
+
+nhanes.samp %>%
+  group_by(Gender) %>%
+  summarise(
+    n    = n(),
+    mean = mean(BMI, na.rm = TRUE),    # raw, unrounded
+    sd   = sd(BMI, na.rm = TRUE)       # raw, unrounded
+  ) %>%
+  gt() %>%
+  tab_header(title = "BMI by Sex", subtitle = "NHANES sample (n = 200)") %>%
+  cols_label(Gender = "Sex", n = "N", mean = "Mean BMI", sd = "SD") %>%
+  fmt_number(columns = c(mean, sd), decimals = 1)
+```
+
+::: {.callout-tip}
+`fmt_number()` takes a `columns` argument and a `decimals` argument.
+`columns` uses tidy selection — you can name columns directly without quotes.
+:::
+
+## Exercise 2.1: Build a `gt` table from scratch
+
+Create a `gt` table summarizing `BPSysAve` and `BPDiaAve` by `Gender`.
+Include n, mean, and SD for each blood pressure measure. Add a title, clean
+column labels, and use `fmt_number()` for the continuous columns:
+
+```{r}
+#| label: ex-2-1
+
+nhanes.samp %>%
+  filter(!is.na(Gender), !is.na(BPSysAve), !is.na(BPDiaAve)) %>%
+  group_by(Gender) %>%
+  summarise(
+    n      = n(),
+    sbp_m  = mean(BPSysAve),
+    sbp_sd = sd(BPSysAve),
+    dbp_m  = mean(BPDiaAve),
+    dbp_sd = sd(BPDiaAve)
+  ) %>%
+  gt() %>%
+  tab_header(
+    title    = "___",
+    subtitle = "NHANES sample (n = 200)"
+  ) %>%
+  cols_label(
+    Gender = "Sex",   n = "N",
+    sbp_m  = "Mean",  sbp_sd = "SD",
+    dbp_m  = "Mean",  dbp_sd = "SD"
+  ) %>%
+  fmt_number(columns = c(___, ___, ___, ___), decimals = ___)
+```
+
+## Column spanners with `tab_spanner()`
+
+When you have multiple columns for the same measure, `tab_spanner()` groups
+them under a shared header label:
+
+```{r}
+#| label: gt-spanner
+
+nhanes.samp %>%
+  filter(!is.na(Gender), !is.na(BPSysAve), !is.na(BPDiaAve)) %>%
+  group_by(Gender) %>%
+  summarise(
+    n      = n(),
+    sbp_m  = mean(BPSysAve),
+    sbp_sd = sd(BPSysAve),
+    dbp_m  = mean(BPDiaAve),
+    dbp_sd = sd(BPDiaAve)
+  ) %>%
+  gt() %>%
+  tab_header(
+    title    = "Blood Pressure by Sex",
+    subtitle = "NHANES sample (n = 200)"
+  ) %>%
+  cols_label(
+    Gender = "Sex", n = "N",
+    sbp_m  = "Mean", sbp_sd = "SD",
+    dbp_m  = "Mean", dbp_sd = "SD"
+  ) %>%
+  fmt_number(columns = c(sbp_m, sbp_sd, dbp_m, dbp_sd), decimals = 1) %>%
+  tab_spanner(label = "Systolic BP (mmHg)",  columns = c(sbp_m, sbp_sd)) %>%
+  tab_spanner(label = "Diastolic BP (mmHg)", columns = c(dbp_m, dbp_sd))
+```
+
+## Exercise 2.2: Add spanners to your table
+
+Take the table you built in Exercise 2.1 and add `tab_spanner()` calls to
+group the SBP columns and DBP columns under shared headers:
+
+```{r}
+#| label: ex-2-2
+
+# Copy your code from Exercise 2.1 and add the spanners below fmt_number()
+nhanes.samp %>%
+  filter(!is.na(Gender), !is.na(BPSysAve), !is.na(BPDiaAve)) %>%
+  group_by(Gender) %>%
+  summarise(
+    n      = n(),
+    sbp_m  = mean(BPSysAve),
+    sbp_sd = sd(BPSysAve),
+    dbp_m  = mean(BPDiaAve),
+    dbp_sd = sd(BPDiaAve)
+  ) %>%
+  gt() %>%
+  tab_header(title = "Blood Pressure by Sex", subtitle = "NHANES sample (n = 200)") %>%
+  cols_label(
+    Gender = "Sex", n = "N",
+    sbp_m = "Mean", sbp_sd = "SD",
+    dbp_m = "Mean", dbp_sd = "SD"
+  ) %>%
+  fmt_number(columns = c(sbp_m, sbp_sd, dbp_m, dbp_sd), decimals = 1) %>%
+  tab_spanner(label = "___", columns = c(sbp_m, sbp_sd)) %>%
+  tab_spanner(label = "___", columns = c(dbp_m, dbp_sd))
+```
+
+---
+
+# Part 3: Table 1 with `gtsummary`
+
+## What is a Table 1?
+
+Every clinical paper starts with a table describing the sample — usually stratified
+by treatment group or another key variable. It summarizes:
+
+- Continuous variables: mean (SD) or median (IQR)
+- Categorical variables: n (%)
+
+Writing this by hand for every variable is tedious and error-prone.
+`tbl_summary()` generates it automatically.
+
+## Your first `tbl_summary()`
+
+```{r}
+#| label: tbl-basic
+
+nhanes.samp %>%
+  select(Gender, Age, BMI, BPSysAve) %>%
+  tbl_summary()
+```
+
+`tbl_summary()` detects variable types automatically: continuous variables
+get median (IQR), categorical variables get n (%).
+
+## Stratifying by a group
+
+Add `by = Gender` to create a column for each group:
+
+```{r}
+#| label: tbl-by
+
+nhanes.samp %>%
+  select(Gender, Age, BMI, BPSysAve) %>%
+  tbl_summary(by = Gender)
+```
+
+## Switching to mean (SD)
+
+The default is median (IQR). For a biomedical Table 1, mean (SD) is often
+preferred for approximately normal variables. Use the `statistic` argument:
+
+```{r}
+#| label: tbl-mean-sd
+
+nhanes.samp %>%
+  select(Gender, Age, BMI, BPSysAve) %>%
+  tbl_summary(
+    by        = Gender,
+    statistic = list(all_continuous() ~ "{mean} ({sd})"),
+    digits    = all_continuous() ~ 1
+  )
+```
+
+## Adding labels, overall column, and p-values
+
+```{r}
+#| label: tbl-full
+
+nhanes.samp %>%
+  select(Gender, Age, BMI, BPSysAve, HealthGen) %>%
+  tbl_summary(
+    by        = Gender,
+    statistic = list(
+      all_continuous()  ~ "{mean} ({sd})",
+      all_categorical() ~ "{n} ({p}%)"
+    ),
+    digits = all_continuous() ~ 1,
+    label  = list(
+      Age       ~ "Age (years)",
+      BMI       ~ "BMI (kg/m²)",
+      BPSysAve  ~ "Systolic BP (mmHg)",
+      HealthGen ~ "Self-Reported Health"
+    )
+  ) %>%
+  add_overall() %>%
+  add_p() %>%
+  bold_labels()
+```
+
+::: {.callout-note}
+`add_overall()` adds a column for the full sample. `add_p()` adds p-values
+comparing the two groups. `bold_labels()` bolds the row labels for readability.
+:::
+
+## Exercise 3.1: Build a basic Table 1
+
+Create a `tbl_summary()` for `Age`, `BMI`, `BPSysAve`, and `HealthGen` from
+`nhanes.samp`. Don't stratify yet — just get the overall summary first. Fill
+in the blanks:
+
+```{r}
+#| label: ex-3-1
+
+nhanes.samp %>%
+  select(___, ___, ___, ___) %>%
+  tbl_summary(
+    statistic = list(all_continuous() ~ "{mean} ({sd})"),
+    digits    = all_continuous() ~ 1,
+    label     = list(
+      Age       ~ "Age (years)",
+      BMI       ~ "BMI (kg/m²)",
+      BPSysAve  ~ "Systolic BP (mmHg)",
+      HealthGen ~ "Self-Reported Health"
+    )
+  )
+```
+
+## Exercise 3.2: Stratify and add finishing touches
+
+Now extend your table to stratify by `Gender`, add an overall column,
+p-values, and bold labels:
+
+```{r}
+#| label: ex-3-2
+
+nhanes.samp %>%
+  select(Gender, Age, BMI, BPSysAve, HealthGen) %>%
+  tbl_summary(
+    by        = ___,
+    statistic = list(all_continuous() ~ "{mean} ({sd})"),
+    digits    = all_continuous() ~ 1,
+    label     = list(
+      Age       ~ "Age (years)",
+      BMI       ~ "BMI (kg/m²)",
+      BPSysAve  ~ "Systolic BP (mmHg)",
+      HealthGen ~ "Self-Reported Health"
+    )
+  ) %>%
+  ___() %>%    # add overall column
+  ___() %>%    # add p-values
+  ___()        # bold labels
+```
+
+---
+
+# Summary
+
+In this module you practiced:
+
+| Skill | What you learned |
+|-------|-----------------|
+| `kable()` | `col.names`, `caption`, `align` — quick clean tables |
+| `gt` | `tab_header()`, `cols_label()`, `fmt_number()`, `tab_spanner()` |
+| `gtsummary` | `tbl_summary()` with `by`, `statistic`, `label`, `add_overall()`, `add_p()` |
+
+**The key principle:**
+
+> Raw R output is for you. A table is for your reader. Every number that appears in a report should be in a table or inline R — never copy-pasted.
+
+---
+
+# Your Turn: Full Exercise
+
+Using `nhanes.samp`, produce two tables:
+
+**Table A** — A formatted `gt` summary table of your choosing. Include at
+least two grouping levels and two continuous variables. Add a title, clean
+column labels, formatted numbers, and at least one spanner:
+
+```{r}
+#| label: your-turn-gt
+
+# Your code here
+
+```
+
+**Table B** — A complete Table 1 using `tbl_summary()` stratified by a
+variable of your choice. Include at least four variables with clean labels,
+mean (SD) for continuous variables, and add an overall column and p-values:
+
+```{r}
+#| label: your-turn-tbl
+
+# Your code here
+
+```
+
+Describe what each table shows in one sentence:
+
+**Table A:** [Your description here]
+
+**Table B:** [Your description here]

@@ -1,0 +1,814 @@
+[
+  {
+    "objectID": "syllabus.html",
+    "href": "syllabus.html",
+    "title": "Syllabus",
+    "section": "",
+    "text": "Course website: This site is the hub for schedules and materials. Assignments and grades will be managed in Sakai.\nSoftware: We will use R and RStudio for homework and in-class examples. (Instructions will be posted on the Resources page.)"
+  },
+  {
+    "objectID": "syllabus.html#homework-40",
+    "href": "syllabus.html#homework-40",
+    "title": "Syllabus",
+    "section": "Homework (40%)",
+    "text": "Homework (40%)\nHomework assignments are designed to help you practice core concepts, develop familiarity with R, and build confidence interpreting statistical results. Homework is primarily a formative assessment, meaning its purpose is to support learning rather than to assess perfection.\nThere will be regular homework assignments throughout the term. Assignments will typically include a mix of conceptual questions, interpretation, and applied work using R.\n\nGrading\nEach homework assignment will be graded on a 10-point scale using the following criteria:\n\nSubstantial completion (6 points)\nMost required parts of the assignment are attempted (approximately 75–80%). Code and written responses show a genuine effort to engage with the problems, even if some answers are incorrect.\nDemonstrated process (2 points)\nRelevant work is shown, including R code and intermediate steps where appropriate. The focus is on showing how you approached the problem rather than arriving at a perfect solution.\nInterpretation and communication (2 points)\nAnswers include written interpretation where appropriate, with an attempt to explain results in context (e.g., direction, magnitude, units, or meaning of statistical output).\n\nHomework will be graded primarily for effort, reasoning, and clarity, not strict correctness.\n\n\nFeedback and solutions\nHomework solutions will be released immediately after the submission deadline. This allows you to review the material and apply feedback while working on the next assignment, even if grading is still in progress.\nFor homework submitted on time, the TA will provide feedback on one or more problems.\nTurnaround time: Homework will be graded and returned within one week of the due date, with a target of Friday when possible.\n\n\nLate and dropped homework\n\nLate homework will be accepted for partial credit (up to 80% of the total points). Feedback will only be provided for homework submitted on time.\nThe lowest homework score will be dropped when calculating the final homework grade. HW 0 is excluded from this policy, as it is intended to ensure technical readiness for the course.\n\nThese policies are intended to provide flexibility for busy schedules while encouraging consistent engagement with the course material."
+  },
+  {
+    "objectID": "syllabus.html#midterm-exam-20",
+    "href": "syllabus.html#midterm-exam-20",
+    "title": "Syllabus",
+    "section": "Midterm exam (20%)",
+    "text": "Midterm exam (20%)\nThe midterm exam is a take-home assessment designed to evaluate your understanding of the material covered in the first half of the course. The emphasis is on conceptual understanding, interpretation, and clear communication, rather than speed or memorization.\nThe midterm will be available for several days, with the exact release and due dates listed on the course schedule and in Sakai. The exam is designed to take approximately 3–5 hours to complete, though you may choose when and how to distribute that time during the availability window.\n\nFormat and resources\nThe midterm will consist of a small number of multi-part questions and may include conceptual questions, interpretation of statistical output or visualizations, and applied tasks using R.\nYou may use:\n\nCourse notes and slides\nThe course website\nR and RStudio\n\n\n\nCollaboration and academic integrity\nYou may discuss general concepts related to the exam with classmates. However, you must work independently on the midterm and submit your own work. Sharing code, written responses, or specific solutions is not permitted.\n\n\nUse of AI tools\nGenerative AI tools (e.g., ChatGPT) may be used for limited support such as clarifying R error messages or syntax. They may not be used to generate solutions, interpret results, or write responses for the exam. Any use of AI tools must be consistent with the course’s academic integrity policy.\n\n\nSubmission and grading\nYou will submit your midterm exam via Sakai. Instructions regarding file formats and submission details will be provided with the exam.\nThe midterm will be graded based on correctness, reasoning, and clarity of interpretation. Partial credit will be awarded where appropriate.\n\n\nLate policy\n\nExtensions may be granted by request and should be discussed with me as soon as possible.\nUnexcused late submissions will be penalized by 10% per day late."
+  },
+  {
+    "objectID": "syllabus.html#final-exam-30",
+    "href": "syllabus.html#final-exam-30",
+    "title": "Syllabus",
+    "section": "Final exam (30%)",
+    "text": "Final exam (30%)\nThe final exam is a take-home assessment designed to evaluate your ability to synthesize course concepts and communicate statistical results clearly and accurately. The exam is cumulative, with an emphasis on material covered after the midterm. As with the midterm, the emphasis is on understanding, interpretation, and reasoning, rather than speed or memorization.\nThe final exam will be available for several days, with the exact release and due dates listed on the course schedule and in Sakai. The exam is designed to take approximately 4–6 hours to complete, though you may choose when and how to distribute that time during the availability window.\n\nFormat and resources\nThe final exam will consist of a small number of multi-part questions that may include:\n\nInterpretation of numerical summaries, confidence intervals, hypothesis tests, or regression output\nInterpretation of data visualizations\nApplied tasks using R\nQuestions that require integrating multiple concepts covered throughout the course\n\nYou may use:\n\nCourse notes and slides\nThe course website\nR and RStudio\n\n\n\nCollaboration and academic integrity\nYou may discuss general concepts related to the exam with classmates. However, you must work independently on the final exam and submit your own work. Sharing code, written responses, or specific solutions is not permitted.\n\n\nUse of AI tools\nGenerative AI tools (e.g., ChatGPT) may be used for limited support such as clarifying R error messages or syntax. They may not be used to generate solutions, interpret results, or write responses for the exam. Any use of AI tools must be consistent with the course’s academic integrity policy.\n\n\nSubmission and grading\nYou will submit your final exam via Sakai. Instructions regarding file formats and submission details will be provided with the exam.\nThe final exam will be graded based on correctness, reasoning, and clarity of interpretation. Partial credit will be awarded where appropriate.\n\n\nLate policy\n\nExtensions may be granted by request and should be discussed with me as soon as possible.\nUnexcused late submissions will be penalized by 10% per day late."
+  },
+  {
+    "objectID": "syllabus.html#attendance-and-post-class-surveys-10",
+    "href": "syllabus.html#attendance-and-post-class-surveys-10",
+    "title": "Syllabus",
+    "section": "Attendance and post-class surveys (10%)",
+    "text": "Attendance and post-class surveys (10%)\nAttendance and engagement will be assessed through brief post-class surveys submitted after class meetings. These surveys are intended to encourage reflection on the day’s material and to provide feedback that helps improve the course.\nSurveys may include short questions about key takeaways, points of confusion, or course logistics. Surveys are designed to be low-effort and should take only a few minutes to complete.\n\nCredit and expectations\n\nYou will receive full credit for completing at least 15 out of 20 post-class surveys during the term.\nSurveys are graded for completion, not correctness.\nNo make-up surveys will be offered, but the 15-of-20 policy is intended to provide flexibility for absences, illness, or scheduling conflicts.\n\n\n\nPurpose\nPost-class surveys serve two purposes:\n\nThey encourage regular engagement with course material.\nThey allow me to identify common questions or areas of confusion and adjust instruction accordingly.\n\nThis component is designed to reward consistent participation without penalizing occasional absences."
+  },
+  {
+    "objectID": "resources/keyboard_shortcuts.html",
+    "href": "resources/keyboard_shortcuts.html",
+    "title": "Essential RStudio Keyboard Shortcuts",
+    "section": "",
+    "text": "These are the keyboard shortcuts you’ll use most frequently in RStudio. Learning even a few of these will make your workflow much faster!"
+  },
+  {
+    "objectID": "resources/keyboard_shortcuts.html#most-essential-shortcuts",
+    "href": "resources/keyboard_shortcuts.html#most-essential-shortcuts",
+    "title": "Essential RStudio Keyboard Shortcuts",
+    "section": "Most Essential Shortcuts",
+    "text": "Most Essential Shortcuts\n\n\n\n\n\n\n\n\nAction\nMac\nWindows/Linux\n\n\n\n\nInsert pipe %&gt;%\nCmd + Shift + M\nCtrl + Shift + M\n\n\nInsert code chunk\nCmd + Option + I\nCtrl + Alt + I\n\n\nRun current line/selection\nCmd + Enter\nCtrl + Enter\n\n\nRun current chunk\nCmd + Shift + Enter\nCtrl + Shift + Enter\n\n\nRun all chunks above\nCmd + Option + P\nCtrl + Alt + P\n\n\nComment/uncomment line(s)\nCmd + Shift + C\nCtrl + Shift + C\n\n\nInsert assignment &lt;-\nOption + - (minus)\nAlt + - (minus)"
+  },
+  {
+    "objectID": "resources/keyboard_shortcuts.html#additional-helpful-shortcuts",
+    "href": "resources/keyboard_shortcuts.html#additional-helpful-shortcuts",
+    "title": "Essential RStudio Keyboard Shortcuts",
+    "section": "Additional Helpful Shortcuts",
+    "text": "Additional Helpful Shortcuts\n\n\n\n\n\n\n\n\nAction\nMac\nWindows/Linux\n\n\n\n\nMove cursor to source editor\nCtrl + 1\nCtrl + 1\n\n\nMove cursor to console\nCtrl + 2\nCtrl + 2\n\n\nClear console\nCtrl + L\nCtrl + L\n\n\nRestart R session\nCmd + Shift + 0\nCtrl + Shift + F10\n\n\nShow keyboard shortcut reference\nOption + Shift + K\nAlt + Shift + K\n\n\nFind in files\nCmd + Shift + F\nCtrl + Shift + F\n\n\nAuto-complete\nTab\nTab\n\n\nGet help for function\nF1 (cursor on function)\nF1 (cursor on function)"
+  },
+  {
+    "objectID": "resources/keyboard_shortcuts.html#tips-for-learning-shortcuts",
+    "href": "resources/keyboard_shortcuts.html#tips-for-learning-shortcuts",
+    "title": "Essential RStudio Keyboard Shortcuts",
+    "section": "Tips for Learning Shortcuts",
+    "text": "Tips for Learning Shortcuts\n\nStart with 2-3: Don’t try to memorize all of these at once. Start with the pipe operator and running code.\nUse them consistently: The more you use a shortcut, the more automatic it becomes.\nView all shortcuts: In RStudio, go to Tools → Keyboard Shortcuts Help or press Option/Alt + Shift + K to see the complete list.\nCustomize shortcuts: You can customize shortcuts in Tools → Modify Keyboard Shortcuts."
+  },
+  {
+    "objectID": "resources/keyboard_shortcuts.html#the-shortcuts-youll-use-every-class",
+    "href": "resources/keyboard_shortcuts.html#the-shortcuts-youll-use-every-class",
+    "title": "Essential RStudio Keyboard Shortcuts",
+    "section": "The Shortcuts You’ll Use Every Class",
+    "text": "The Shortcuts You’ll Use Every Class\nIf you only remember three shortcuts, make them these:\n\nCmd/Ctrl + Shift + M - Insert pipe %&gt;%\nCmd/Ctrl + Enter - Run current line\nCmd/Ctrl + Shift + C - Comment/uncomment\n\nThese three will save you countless hours of typing!"
+  },
+  {
+    "objectID": "resources/keyboard_shortcuts.html#rstudio-cheatsheets",
+    "href": "resources/keyboard_shortcuts.html#rstudio-cheatsheets",
+    "title": "Essential RStudio Keyboard Shortcuts",
+    "section": "RStudio Cheatsheets",
+    "text": "RStudio Cheatsheets\nRStudio provides official cheatsheets for many packages and topics. Access them in RStudio:\nHelp → Cheatsheets\nOr download them directly from: https://posit.co/resources/cheatsheets/\n\nMost relevant cheatsheets for this course:\n\nRStudio IDE Cheat Sheet - Overview of RStudio interface and shortcuts\nData Transformation with dplyr - The dplyr verbs we use constantly\nData Visualization with ggplot2 - Creating plots\nR Markdown - Works for Quarto documents too\n\n\nTip: Print out the dplyr and ggplot2 cheatsheets and keep them handy while coding!"
+  },
+  {
+    "objectID": "resources/hypothesis_testing_handout.html",
+    "href": "resources/hypothesis_testing_handout.html",
+    "title": "Hypothesis Testing: One-Page Reference",
+    "section": "",
+    "text": "Goal: Use sample data to evaluate evidence against a specific claim about a population parameter.\n\nThe claim we test is the null hypothesis\nWe assume the null is true and ask: How surprising is our data under that assumption?"
+  },
+  {
+    "objectID": "resources/hypothesis_testing_handout.html#what-is-hypothesis-testing",
+    "href": "resources/hypothesis_testing_handout.html#what-is-hypothesis-testing",
+    "title": "Hypothesis Testing: One-Page Reference",
+    "section": "",
+    "text": "Goal: Use sample data to evaluate evidence against a specific claim about a population parameter.\n\nThe claim we test is the null hypothesis\nWe assume the null is true and ask: How surprising is our data under that assumption?"
+  },
+  {
+    "objectID": "resources/hypothesis_testing_handout.html#key-hypotheses",
+    "href": "resources/hypothesis_testing_handout.html#key-hypotheses",
+    "title": "Hypothesis Testing: One-Page Reference",
+    "section": "Key hypotheses",
+    "text": "Key hypotheses\nNull hypothesis (\\(H_0\\))\n\nRepresents the status quo or specific claim\nUses an equals sign\n\n\\[H_0: \\mu = \\mu_0\\]\nAlternative hypothesis (\\(H_A\\))\n\nRepresents what we’re looking for evidence in favor of\nUses \\(\\neq\\), \\(&lt;\\), or \\(&gt;\\)\n\n\\[H_A: \\mu \\neq \\mu_0 \\quad \\text{(two-sided)}\\] \\[H_A: \\mu &lt; \\mu_0 \\quad \\text{or} \\quad H_A: \\mu &gt; \\mu_0 \\quad \\text{(one-sided)}\\]"
+  },
+  {
+    "objectID": "resources/hypothesis_testing_handout.html#significance-level-alpha",
+    "href": "resources/hypothesis_testing_handout.html#significance-level-alpha",
+    "title": "Hypothesis Testing: One-Page Reference",
+    "section": "Significance level (\\(\\alpha\\))",
+    "text": "Significance level (\\(\\alpha\\))\n\n\\(\\alpha\\) is the threshold for “strong evidence”\nChosen before seeing the data\nMost common: \\(\\alpha = 0.05\\)\n\nInterpretation: If \\(H_0\\) is true, we are willing to reject it incorrectly at most \\(\\alpha \\times 100\\)% of the time."
+  },
+  {
+    "objectID": "resources/hypothesis_testing_handout.html#assumptions-for-a-one-sample-t-test",
+    "href": "resources/hypothesis_testing_handout.html#assumptions-for-a-one-sample-t-test",
+    "title": "Hypothesis Testing: One-Page Reference",
+    "section": "Assumptions for a one-sample t-test",
+    "text": "Assumptions for a one-sample t-test\n\nObservations are independent\nData are approximately normal OR sample size is large (\\(n \\geq 30\\), CLT applies)"
+  },
+  {
+    "objectID": "resources/hypothesis_testing_handout.html#test-statistic-what-comes-from-the-data",
+    "href": "resources/hypothesis_testing_handout.html#test-statistic-what-comes-from-the-data",
+    "title": "Hypothesis Testing: One-Page Reference",
+    "section": "Test statistic (what comes from the data)",
+    "text": "Test statistic (what comes from the data)\nThe t-statistic measures how far the sample mean is from the null value, in standard error units:\n\\[t = \\frac{\\bar{x} - \\mu_0}{s / \\sqrt{n}}\\]\n\nComes from the sample\nRandom (varies from study to study)\nUnder \\(H_0\\), follows a t-distribution with \\(df = n - 1\\)"
+  },
+  {
+    "objectID": "resources/hypothesis_testing_handout.html#critical-value-what-defines-too-extreme",
+    "href": "resources/hypothesis_testing_handout.html#critical-value-what-defines-too-extreme",
+    "title": "Hypothesis Testing: One-Page Reference",
+    "section": "Critical value (what defines “too extreme”)",
+    "text": "Critical value (what defines “too extreme”)\n\nComes from the t-distribution\nDepends on \\(\\alpha\\) and degrees of freedom\nFixed before seeing the data\n\n\\[t^* = t_{1-\\alpha/2,\\; df} \\quad \\text{(two-sided)}\\]"
+  },
+  {
+    "objectID": "resources/hypothesis_testing_handout.html#decision-rules-three-equivalent-ways",
+    "href": "resources/hypothesis_testing_handout.html#decision-rules-three-equivalent-ways",
+    "title": "Hypothesis Testing: One-Page Reference",
+    "section": "Decision rules (three equivalent ways)",
+    "text": "Decision rules (three equivalent ways)\n\n1. Test-statistic approach\nReject \\(H_0\\) if: \\(|t_{\\text{obs}}| &gt; t^*\\)\n\n\n2. P-value approach\nP-value: Probability of observing a test statistic as extreme as (or more extreme than) what we saw, assuming \\(H_0\\) is true.\nReject \\(H_0\\) if: \\(\\text{p-value} &lt; \\alpha\\)\n\n\n3. Confidence interval approach (two-sided tests)\nReject \\(H_0\\) if: the \\((1 - \\alpha) \\times 100\\)% confidence interval does not contain \\(\\mu_0\\)"
+  },
+  {
+    "objectID": "resources/hypothesis_testing_handout.html#what-p-values-mean-and-dont-mean",
+    "href": "resources/hypothesis_testing_handout.html#what-p-values-mean-and-dont-mean",
+    "title": "Hypothesis Testing: One-Page Reference",
+    "section": "What p-values mean (and don’t mean)",
+    "text": "What p-values mean (and don’t mean)\n\n\nP-value IS:\n\nA measure of how surprising the data are if \\(H_0\\) were true\n\n\nP-value is NOT:\n\nThe probability that \\(H_0\\) is true\nThe probability you made a mistake\nA measure of effect size or importance"
+  },
+  {
+    "objectID": "resources/hypothesis_testing_handout.html#common-language-to-use",
+    "href": "resources/hypothesis_testing_handout.html#common-language-to-use",
+    "title": "Hypothesis Testing: One-Page Reference",
+    "section": "Common language to use",
+    "text": "Common language to use\n✔️ “We reject the null hypothesis”\n✔️ “We fail to reject the null hypothesis”\n❌ “We accept the null hypothesis”"
+  },
+  {
+    "objectID": "resources/hypothesis_testing_handout.html#one-sample-t-test-in-r",
+    "href": "resources/hypothesis_testing_handout.html#one-sample-t-test-in-r",
+    "title": "Hypothesis Testing: One-Page Reference",
+    "section": "One-sample t-test in R",
+    "text": "One-sample t-test in R\n\nt.test(x, mu = mu0, alternative = \"two.sided\", conf.level = 0.95)\n\nKey output:\n\nt-statistic\ndegrees of freedom\np-value\nconfidence interval\nsample mean"
+  },
+  {
+    "objectID": "resources/hypothesis_testing_handout.html#reporting-results-example",
+    "href": "resources/hypothesis_testing_handout.html#reporting-results-example",
+    "title": "Hypothesis Testing: One-Page Reference",
+    "section": "Reporting results (example)",
+    "text": "Reporting results (example)\n\nA one-sample t-test was conducted to assess whether mean body temperature differs from 98.6°F. The sample (\\(n = 130\\)) had a mean of 98.25°F (SD = 0.733). The test was statistically significant, \\(t(129) = -5.45\\), \\(p &lt; 0.001\\), with a 95% confidence interval of [98.12, 98.38], indicating that the population mean body temperature is lower than 98.6°F."
+  },
+  {
+    "objectID": "resources/hypothesis_testing_handout.html#big-picture-reminder",
+    "href": "resources/hypothesis_testing_handout.html#big-picture-reminder",
+    "title": "Hypothesis Testing: One-Page Reference",
+    "section": "Big picture reminder",
+    "text": "Big picture reminder\n\nHypothesis tests and confidence intervals use the same information\nA small p-value does not imply practical importance\nAlways interpret results in context ```"
+  },
+  {
+    "objectID": "lessons/01_intro_to_data/01_intro_to_data.html#learning-objectives-today",
+    "href": "lessons/01_intro_to_data/01_intro_to_data.html#learning-objectives-today",
+    "title": "Introduction to Data & Numerical Summaries",
+    "section": "Learning objectives (today)",
+    "text": "Learning objectives (today)\nBy the end of class, you should be able to:\n\nDefine and distinguish a target population and a sample\nDescribe common sampling methods and why bias can happen\nCompare experiments vs observational studies (and what each can conclude)"
+  },
+  {
+    "objectID": "lessons/01_intro_to_data/01_intro_to_data.html#why-we-care-about-study-design",
+    "href": "lessons/01_intro_to_data/01_intro_to_data.html#why-we-care-about-study-design",
+    "title": "Introduction to Data & Numerical Summaries",
+    "section": "Why we care about study design",
+    "text": "Why we care about study design\n\nStatistics helps answer questions with data.\nBut the design determines what the data can support:\n\nWho is included?\nHow are they selected?\nWhat kind of study is it?\nWhat comparisons are valid?\n\n\nThese decisions determine what conclusions we can (and cannot) draw."
+  },
+  {
+    "objectID": "lessons/01_intro_to_data/01_intro_to_data.html#data-collection-principles-1.3",
+    "href": "lessons/01_intro_to_data/01_intro_to_data.html#data-collection-principles-1.3",
+    "title": "Introduction to Data & Numerical Summaries",
+    "section": "Data collection principles (1.3)",
+    "text": "Data collection principles (1.3)\n\nPopulation vs. sample\nSampling methods\nExperiments vs. Observational studies"
+  },
+  {
+    "objectID": "lessons/01_intro_to_data/01_intro_to_data.html#population-vs.-sample",
+    "href": "lessons/01_intro_to_data/01_intro_to_data.html#population-vs.-sample",
+    "title": "Introduction to Data & Numerical Summaries",
+    "section": "Population vs. sample",
+    "text": "Population vs. sample\n\n\n(Target) Population\n\nGroup of interest being studied\nGroup from which the sample is selected\n\nstudies often have inclusion and/or exclusion criteria\n\nAlmost always too expensive or logistically impossible to collect data for every case in a population\n\n\n\nSample\n\nGroup on which data are collected\nA subset (of measurements) from the population\n\n\n\nWe use information from a sample to learn about the population from which it was drawn."
+  },
+  {
+    "objectID": "lessons/01_intro_to_data/01_intro_to_data.html#sampling-methods-14",
+    "href": "lessons/01_intro_to_data/01_intro_to_data.html#sampling-methods-14",
+    "title": "Introduction to Data & Numerical Summaries",
+    "section": "Sampling methods (1/4)",
+    "text": "Sampling methods (1/4)\nA good sampling method produces a representative sample: one whose characteristics are similar to those of the population.\n\n\nSimple random sample (SRS)\n\nEach individual of a population has the same chance of being sampled\nRandomly sampled\nConsidered best way to sample\n\n\n\n\n\n\n\n\n\nConvenience sample\n\nEasily accessible individuals are more likely to be included in the sample than other individuals\nConsidered a common “pitfall”"
+  },
+  {
+    "objectID": "lessons/01_intro_to_data/01_intro_to_data.html#sampling-methods-24-reality-check",
+    "href": "lessons/01_intro_to_data/01_intro_to_data.html#sampling-methods-24-reality-check",
+    "title": "Introduction to Data & Numerical Summaries",
+    "section": "Sampling methods (2/4): Reality check",
+    "text": "Sampling methods (2/4): Reality check\nEven good sampling plans don’t guarantee representative samples\n\n\nNon-response bias\n\nNon-response rates can be high\nAre all groups within a population being reached?\nUnrepresentative sample\n\nCan lead to skewed results\n\n\n\n\n\n\n\n\n“Random” samples can be unrepresentative by random chance\n\nIn a SRS each case in the population has an equal chance of being included in the sample\nBut by random chance alone a random sample might contain a higher proportion of one group over another\nEx: a SRS might by chance include 70% men (unlikely, but theoretically possible)"
+  },
+  {
+    "objectID": "lessons/01_intro_to_data/01_intro_to_data.html#sampling-methods-34",
+    "href": "lessons/01_intro_to_data/01_intro_to_data.html#sampling-methods-34",
+    "title": "Introduction to Data & Numerical Summaries",
+    "section": "Sampling methods (3/4)",
+    "text": "Sampling methods (3/4)\n\n\n\nSimple random sample (SRS)\n\nEach individual of a population has the same chance of being sampled\nStatistical methods taught in this class assume a SRS!\n\nStratified sampling\n\nDivide population into groups (strata) before selecting cases within each stratum (often via SRS)\nUsually cases within a strata are similar, but are different from other strata with respect to the outcome of interest, such as gender or age groups"
+  },
+  {
+    "objectID": "lessons/01_intro_to_data/01_intro_to_data.html#sampling-methods-44",
+    "href": "lessons/01_intro_to_data/01_intro_to_data.html#sampling-methods-44",
+    "title": "Introduction to Data & Numerical Summaries",
+    "section": "Sampling methods (4/4)",
+    "text": "Sampling methods (4/4)\n\n\n\nCluster sample\n\nFirst divide population into groups (clusters)\nThen sample a fixed number of clusters, and include all observations from chosen clusters\nClusters are often hospitals, clinicians, schools, etc., where each cluster will have similar services/ policies/ etc.\nCases within clusters usually very diverse\nExample: sample zip codes in Oregon, then include all households in the sampled zip codes.\n\nMultistage sample\n\nSimilar to a cluster sample, but randomly sample individuals within each selected cluster instead of including everyone\nExample: sample zip codes in Oregon, then randomly sample households in the zip codes (i.e. include some households in the sampled zip codes)."
+  },
+  {
+    "objectID": "lessons/01_intro_to_data/01_intro_to_data.html#two-basic-study-designs",
+    "href": "lessons/01_intro_to_data/01_intro_to_data.html#two-basic-study-designs",
+    "title": "Introduction to Data & Numerical Summaries",
+    "section": "Two basic study designs",
+    "text": "Two basic study designs\n\n\nExperiment\nResearchers directly influence how data arise\n\nSuch as: assigning groups of individuals to different treatments and assessing how the outcome varies across treatment groups\nThree major parts to an experiment\n\nControl\nRandomization\nReplication\n\n\n\nObservational study\nResearchers merely observe and record data, without interfering with how the data arise\n\nFor example, to investigate why certain diseases develop, researchers might collect data by conducting surveys, reviewing medical records, or following a cohort of many similar individuals.\nOften the only available way to study your research question\n\nDue to ethical considerations, funds, or availability of data"
+  },
+  {
+    "objectID": "lessons/01_intro_to_data/01_intro_to_data.html#experiments-12",
+    "href": "lessons/01_intro_to_data/01_intro_to_data.html#experiments-12",
+    "title": "Introduction to Data & Numerical Summaries",
+    "section": "Experiments (1/2)",
+    "text": "Experiments (1/2)\n\n\n\n\nControl\n\nResearchers limit variability by carefully selecting participants\nInclusion and exclusion criteria reduce the influence of extraneous variables\nHelps ensure the sample is appropriate and relevant to the research question\n\nRandomization\n\nGroup assignment is usually random to ensure similar (balanced) study arms for all variables (observed and unobserved)\nRandomization allows study arm differences in outcomes to be attributed to treatment rather than variability in patient characteristics\n\nTreatment is the only systematic difference between groups\nEstablish causality\n\nBlocking (stratification): group individuals into blocks (strata) before randomizing if there are certain characteristics that may influence the outcome other than treatment (i.e. gender, age group)\nDifferent than random sampling: sampling decides who enters the study; randomization decides which treatment they receive"
+  },
+  {
+    "objectID": "lessons/01_intro_to_data/01_intro_to_data.html#experiments-22",
+    "href": "lessons/01_intro_to_data/01_intro_to_data.html#experiments-22",
+    "title": "Introduction to Data & Numerical Summaries",
+    "section": "Experiments (2/2)",
+    "text": "Experiments (2/2)\n\nReplication\n\nAccomplished by collecting a sufficiently large sample\nResults usually more reliable with a large sample size\n\nOften less variability\nMore likely to be representative of population"
+  },
+  {
+    "objectID": "lessons/01_intro_to_data/01_intro_to_data.html#observational-studies",
+    "href": "lessons/01_intro_to_data/01_intro_to_data.html#observational-studies",
+    "title": "Introduction to Data & Numerical Summaries",
+    "section": "Observational studies",
+    "text": "Observational studies\nSome research questions cannot be studied experimentally due to ethical, practical, or logistical constraints.\n\nData are observed and recorded without interference\n\nResearchers do not assign treatments or exposures\n\nOften done via surveys, electronic health records, or medical chart reviews\nAssociations between variables can be established, but not causality\n\nIndividuals with different characteristics may also differ in other ways that influence response\n\nConfounding variables (lurking variable)\n\nVariables associated with both the explanatory and response variables"
+  },
+  {
+    "objectID": "lessons/01_intro_to_data/01_intro_to_data.html#observational-studies-prospective-vs.-retrospective-studies",
+    "href": "lessons/01_intro_to_data/01_intro_to_data.html#observational-studies-prospective-vs.-retrospective-studies",
+    "title": "Introduction to Data & Numerical Summaries",
+    "section": "Observational studies: prospective vs. retrospective studies",
+    "text": "Observational studies: prospective vs. retrospective studies\nMany observational studies follow cohorts — groups of individuals observed over time.\n\n\n\nProspective\n\nIdentifies participants and collects information at scheduled times or as events unfold.\n\n\nRetrospective\n\nCollect data after events have taken place, such as from medical records\n\n\n \nSome studies can have prospective and retrospective data.\nExample: The Cancer Care Outcomes Research and Surveillance Consortium (CanCORS) enrolled participants with lung or colorectal cancer, collected information about diagnosis, treatment, and previous health behavior (retrospective), but also maintained contact with participants to gather data about long-term outcomes (prospective)."
+  },
+  {
+    "objectID": "lessons/01_intro_to_data/01_intro_to_data.html#comparing-study-designs",
+    "href": "lessons/01_intro_to_data/01_intro_to_data.html#comparing-study-designs",
+    "title": "Introduction to Data & Numerical Summaries",
+    "section": "Comparing study designs",
+    "text": "Comparing study designs\n\nScience Media Centre"
+  },
+  {
+    "objectID": "lessons/01_intro_to_data/01_intro_to_data.html#systematic-reviews-example",
+    "href": "lessons/01_intro_to_data/01_intro_to_data.html#systematic-reviews-example",
+    "title": "Introduction to Data & Numerical Summaries",
+    "section": "Systematic Reviews example",
+    "text": "Systematic Reviews example\n\n\n\nSTEM: Systematically Testing the Evidence on Marijuana\n\n\n\n\n\nSTEM is a collaborative project between the US Department of Veterans Affairs and the Center for Evidence-based Policy at Oregon Health & Science University.\nThe project is funded by the US Department of Veterans Affairs: Office of Rural Health."
+  },
+  {
+    "objectID": "lessons/01_intro_to_data/01_intro_to_data.html#from-study-design-to-data",
+    "href": "lessons/01_intro_to_data/01_intro_to_data.html#from-study-design-to-data",
+    "title": "Introduction to Data & Numerical Summaries",
+    "section": "From study design to data",
+    "text": "From study design to data\nSo far, we’ve focused on:\n\nhow studies are designed\n\nhow data are collected\n\nNow we shift to:\n\nwhat data look like once we have them\n\nhow data are stored and summarized"
+  },
+  {
+    "objectID": "lessons/01_intro_to_data/01_intro_to_data.html#intro-to-data-1.2",
+    "href": "lessons/01_intro_to_data/01_intro_to_data.html#intro-to-data-1.2",
+    "title": "Introduction to Data & Numerical Summaries",
+    "section": "Intro to Data (1.2)",
+    "text": "Intro to Data (1.2)\n\nArtwork by @allison_horst"
+  },
+  {
+    "objectID": "lessons/01_intro_to_data/01_intro_to_data.html#a-first-look-at-data-in-r",
+    "href": "lessons/01_intro_to_data/01_intro_to_data.html#a-first-look-at-data-in-r",
+    "title": "Introduction to Data & Numerical Summaries",
+    "section": "A first look at data in R",
+    "text": "A first look at data in R\n\nToday is about exposure, not mastery\nWe will revisit all of this slowly\nRight now: focus on concepts, not syntax"
+  },
+  {
+    "objectID": "lessons/01_intro_to_data/01_intro_to_data.html#how-are-data-stored-how-do-we-use-them",
+    "href": "lessons/01_intro_to_data/01_intro_to_data.html#how-are-data-stored-how-do-we-use-them",
+    "title": "Introduction to Data & Numerical Summaries",
+    "section": "How are data stored, how do we use them?",
+    "text": "How are data stored, how do we use them?\n\nOften, data are in an Excel sheet, or a plain text file (.csv, .txt)\n.csv files open in Excel automatically, but actually are plain text\nUsually, columns are variables/measures and rows are observations (i.e. a person’s measurements)\n\nData in R\n\nWe can import data from many file types, including .csv, .txt., and .xlsx\n\nWe will cover this on a later date\n\nOnce imported, R typically stores data as data frames, or tibbles if using the tidyverse package (more on this later).\n\nFor our purposes, these are essentially the same, and I will tend to use the terms interchangeably.\nThese are examples of what we call object types in R."
+  },
+  {
+    "objectID": "lessons/01_intro_to_data/01_intro_to_data.html#data-frame-example",
+    "href": "lessons/01_intro_to_data/01_intro_to_data.html#data-frame-example",
+    "title": "Introduction to Data & Numerical Summaries",
+    "section": "Data frame example",
+    "text": "Data frame example\n\n\n\ndf &lt;- data.frame(\n  IDs=1:3, \n  gender=c(\"male\", \"female\", \"Male\"), \n  age=c(28, 35.5, 31),\n  trt = c(\"control\", \"1\", \"1\"),\n  Veteran = c(FALSE, TRUE, TRUE)\n  )\ndf\n\n  IDs gender  age     trt Veteran\n1   1   male 28.0 control   FALSE\n2   2 female 35.5       1    TRUE\n3   3   Male 31.0       1    TRUE\n\n\n\nVectors vs. data frames\n\na data frame is a collection (or array or table) of vectors\n\n\n\n\n\n\n\nDifferent columns can be of different data types (i.e. numeric vs. text)\nBoth numeric and text can be stored within a column (stored together as text).\nVectors and data frames are examples of objects in R.\n\nThere are other types of R objects to store data, such as matrices, lists."
+  },
+  {
+    "objectID": "lessons/01_intro_to_data/01_intro_to_data.html#observations-variables",
+    "href": "lessons/01_intro_to_data/01_intro_to_data.html#observations-variables",
+    "title": "Introduction to Data & Numerical Summaries",
+    "section": "Observations & variables",
+    "text": "Observations & variables\n\n\n\ndf\n\n  IDs gender  age     trt Veteran\n1   1   male 28.0 control   FALSE\n2   2 female 35.5       1    TRUE\n3   3   Male 31.0       1    TRUE\n\n\n\n\n\nISLBS\n\n\n\n\n\nBook refers to a dataset as a data matrix\nRows are usually observations\nColumns are usually variables\nHow many observations are in this dataset?\nWhat are the variable types in this dataset?"
+  },
+  {
+    "objectID": "lessons/01_intro_to_data/01_intro_to_data.html#variable-column-types",
+    "href": "lessons/01_intro_to_data/01_intro_to_data.html#variable-column-types",
+    "title": "Introduction to Data & Numerical Summaries",
+    "section": "Variable (column) types",
+    "text": "Variable (column) types\n\n\n\n\n\n\n\n\n\nR type\nvariable type\ndescription\n\n\n\n\ninteger\ndiscrete\ninteger-valued numbers\n\n\ndouble or numeric\ncontinuous\nnumbers that are decimals\n\n\nfactor\ncategorical\ncategorical variables stored with levels (groups)\n\n\ncharacter\ncategorical\ntext, “strings”\n\n\nlogical\ncategorical\nboolean (TRUE, FALSE)\n\n\n\n\n\nView the structure of our data frame to see what the variable types are:\n\n\n\nstr(df)\n\n'data.frame':   3 obs. of  5 variables:\n $ IDs    : int  1 2 3\n $ gender : chr  \"male\" \"female\" \"Male\"\n $ age    : num  28 35.5 31\n $ trt    : chr  \"control\" \"1\" \"1\"\n $ Veteran: logi  FALSE TRUE TRUE"
+  },
+  {
+    "objectID": "lessons/01_intro_to_data/01_intro_to_data.html#fishers-or-andersons-iris-data-set",
+    "href": "lessons/01_intro_to_data/01_intro_to_data.html#fishers-or-andersons-iris-data-set",
+    "title": "Introduction to Data & Numerical Summaries",
+    "section": "Fisher’s (or Anderson’s) Iris data set",
+    "text": "Fisher’s (or Anderson’s) Iris data set\nData description:\n\nn = 150\n3 species of Iris flowers (Setosa, Virginica, and Versicolour)\n\n50 measurements of each type of Iris\n\nvariables:\n\nsepal length, sepal width, petal length, petal width, and species\n\n\nCan the iris species be determined by these variables?\n\n\n\nGareth Duffy"
+  },
+  {
+    "objectID": "lessons/01_intro_to_data/01_intro_to_data.html#view-the-iris-dataset",
+    "href": "lessons/01_intro_to_data/01_intro_to_data.html#view-the-iris-dataset",
+    "title": "Introduction to Data & Numerical Summaries",
+    "section": "View the iris dataset",
+    "text": "View the iris dataset\n\n\nThe iris dataset is already pre-loaded in base R and ready to use.  \n\n\n\n\n\n\n\nView(iris)\n\n\nA new tab in the scripting window should appear with the iris dataset."
+  },
+  {
+    "objectID": "lessons/01_intro_to_data/01_intro_to_data.html#data-structure",
+    "href": "lessons/01_intro_to_data/01_intro_to_data.html#data-structure",
+    "title": "Introduction to Data & Numerical Summaries",
+    "section": "Data structure",
+    "text": "Data structure\n\nWhat are the different variable types in this data set?\n\n\n\n\nstr(iris)   # structure of data\n\n'data.frame':   150 obs. of  5 variables:\n $ Sepal.Length: num  5.1 4.9 4.7 4.6 5 5.4 4.6 5 4.4 4.9 ...\n $ Sepal.Width : num  3.5 3 3.2 3.1 3.6 3.9 3.4 3.4 2.9 3.1 ...\n $ Petal.Length: num  1.4 1.4 1.3 1.5 1.4 1.7 1.4 1.5 1.4 1.5 ...\n $ Petal.Width : num  0.2 0.2 0.2 0.2 0.2 0.4 0.3 0.2 0.2 0.1 ...\n $ Species     : Factor w/ 3 levels \"setosa\",\"versicolor\",..: 1 1 1 1 1 1 1 1 1 1 ..."
+  },
+  {
+    "objectID": "lessons/01_intro_to_data/01_intro_to_data.html#data-set-summary",
+    "href": "lessons/01_intro_to_data/01_intro_to_data.html#data-set-summary",
+    "title": "Introduction to Data & Numerical Summaries",
+    "section": "Data set summary",
+    "text": "Data set summary\n\nsummary(iris)\n\n  Sepal.Length    Sepal.Width     Petal.Length    Petal.Width   \n Min.   :4.300   Min.   :2.000   Min.   :1.000   Min.   :0.100  \n 1st Qu.:5.100   1st Qu.:2.800   1st Qu.:1.600   1st Qu.:0.300  \n Median :5.800   Median :3.000   Median :4.350   Median :1.300  \n Mean   :5.843   Mean   :3.057   Mean   :3.758   Mean   :1.199  \n 3rd Qu.:6.400   3rd Qu.:3.300   3rd Qu.:5.100   3rd Qu.:1.800  \n Max.   :7.900   Max.   :4.400   Max.   :6.900   Max.   :2.500  \n       Species  \n setosa    :50  \n versicolor:50  \n virginica :50"
+  },
+  {
+    "objectID": "lessons/01_intro_to_data/01_intro_to_data.html#data-set-info",
+    "href": "lessons/01_intro_to_data/01_intro_to_data.html#data-set-info",
+    "title": "Introduction to Data & Numerical Summaries",
+    "section": "Data set info",
+    "text": "Data set info\n\ndim(iris)\n\n[1] 150   5\n\nnrow(iris)\n\n[1] 150\n\nncol(iris)\n\n[1] 5\n\nnames(iris)\n\n[1] \"Sepal.Length\" \"Sepal.Width\"  \"Petal.Length\" \"Petal.Width\"  \"Species\""
+  },
+  {
+    "objectID": "lessons/01_intro_to_data/01_intro_to_data.html#view-the-beginning-or-end-of-a-dataset",
+    "href": "lessons/01_intro_to_data/01_intro_to_data.html#view-the-beginning-or-end-of-a-dataset",
+    "title": "Introduction to Data & Numerical Summaries",
+    "section": "View the beginning or end of a dataset",
+    "text": "View the beginning or end of a dataset\n\nhead(iris)\n\n  Sepal.Length Sepal.Width Petal.Length Petal.Width Species\n1          5.1         3.5          1.4         0.2  setosa\n2          4.9         3.0          1.4         0.2  setosa\n3          4.7         3.2          1.3         0.2  setosa\n4          4.6         3.1          1.5         0.2  setosa\n5          5.0         3.6          1.4         0.2  setosa\n6          5.4         3.9          1.7         0.4  setosa\n\ntail(iris)\n\n    Sepal.Length Sepal.Width Petal.Length Petal.Width   Species\n145          6.7         3.3          5.7         2.5 virginica\n146          6.7         3.0          5.2         2.3 virginica\n147          6.3         2.5          5.0         1.9 virginica\n148          6.5         3.0          5.2         2.0 virginica\n149          6.2         3.4          5.4         2.3 virginica\n150          5.9         3.0          5.1         1.8 virginica"
+  },
+  {
+    "objectID": "lessons/01_intro_to_data/01_intro_to_data.html#specify-how-many-rows-to-view-at-beginning-or-end-of-a-dataset",
+    "href": "lessons/01_intro_to_data/01_intro_to_data.html#specify-how-many-rows-to-view-at-beginning-or-end-of-a-dataset",
+    "title": "Introduction to Data & Numerical Summaries",
+    "section": "Specify how many rows to view at beginning or end of a dataset",
+    "text": "Specify how many rows to view at beginning or end of a dataset\n\nhead(iris, 3)\n\n  Sepal.Length Sepal.Width Petal.Length Petal.Width Species\n1          5.1         3.5          1.4         0.2  setosa\n2          4.9         3.0          1.4         0.2  setosa\n3          4.7         3.2          1.3         0.2  setosa\n\ntail(iris, 2)\n\n    Sepal.Length Sepal.Width Petal.Length Petal.Width   Species\n149          6.2         3.4          5.4         2.3 virginica\n150          5.9         3.0          5.1         1.8 virginica"
+  },
+  {
+    "objectID": "lessons/01_intro_to_data/01_intro_to_data.html#the",
+    "href": "lessons/01_intro_to_data/01_intro_to_data.html#the",
+    "title": "Introduction to Data & Numerical Summaries",
+    "section": "The $",
+    "text": "The $\n\nSuppose we want to single out the column of petal width values.\nOne way to do this is to use the $\n\nDatSetName$VariableName\n\n\n\niris$Petal.Width\n\n  [1] 0.2 0.2 0.2 0.2 0.2 0.4 0.3 0.2 0.2 0.1 0.2 0.2 0.1 0.1 0.2 0.4 0.4 0.3\n [19] 0.3 0.3 0.2 0.4 0.2 0.5 0.2 0.2 0.4 0.2 0.2 0.2 0.2 0.4 0.1 0.2 0.2 0.2\n [37] 0.2 0.1 0.2 0.2 0.3 0.3 0.2 0.6 0.4 0.3 0.2 0.2 0.2 0.2 1.4 1.5 1.5 1.3\n [55] 1.5 1.3 1.6 1.0 1.3 1.4 1.0 1.5 1.0 1.4 1.3 1.4 1.5 1.0 1.5 1.1 1.8 1.3\n [73] 1.5 1.2 1.3 1.4 1.4 1.7 1.5 1.0 1.1 1.0 1.2 1.6 1.5 1.6 1.5 1.3 1.3 1.3\n [91] 1.2 1.4 1.2 1.0 1.3 1.2 1.3 1.3 1.1 1.3 2.5 1.9 2.1 1.8 2.2 2.1 1.7 1.8\n[109] 1.8 2.5 2.0 1.9 2.1 2.0 2.4 2.3 1.8 2.2 2.3 1.5 2.3 2.0 2.0 1.8 2.1 1.8\n[127] 1.8 1.8 2.1 1.6 1.9 2.0 2.2 1.5 1.4 2.3 2.4 1.8 1.8 2.1 2.4 2.3 1.9 2.3\n[145] 2.5 2.3 1.9 2.0 2.3 1.8"
+  },
+  {
+    "objectID": "lessons/01_intro_to_data/01_intro_to_data.html#example-using-the",
+    "href": "lessons/01_intro_to_data/01_intro_to_data.html#example-using-the",
+    "title": "Introduction to Data & Numerical Summaries",
+    "section": "Example using the $",
+    "text": "Example using the $\nThe $ is helpful if you want to create a new dataset for just that one variable, or, more commonly, if you want to calculate summary statistics for that one variable.\n\n\n\nmean(iris$Petal.Width)\n\n[1] 1.199333\n\nsd(iris$Petal.Width)\n\n[1] 0.7622377\n\nmedian(iris$Petal.Width)\n\n[1] 1.3"
+  },
+  {
+    "objectID": "lessons/01_intro_to_data/01_intro_to_data.html#inline-code",
+    "href": "lessons/01_intro_to_data/01_intro_to_data.html#inline-code",
+    "title": "Introduction to Data & Numerical Summaries",
+    "section": "Inline code",
+    "text": "Inline code\n\n\nWith markdown you can also report R code output inline with the text instead of using a chunk.\n\n\n\nText in editor:\n\n\n\n\n\n\nOutput:\nThe mean petal width for all 3 species combined is 1.2 (SD = 0.8) cm.\n\n\nReporting summary statistics this way in a report, makes the numbers computationally reproducible.\nFor example, if this were for an abstract and a year later you are wondering where the numbers came from, your R code will tell you exactly which dataset was used to calculate the values."
+  },
+  {
+    "objectID": "lessons/01_intro_to_data/01_intro_to_data.html#table-1-example",
+    "href": "lessons/01_intro_to_data/01_intro_to_data.html#table-1-example",
+    "title": "Introduction to Data & Numerical Summaries",
+    "section": "Table 1 example",
+    "text": "Table 1 example\n\n\n\n\n\n\n\n\nAre We on the Same Page?: A Cross-Sectional Study of Patient-Clinician Goal Concordance in Rheumatoid Arthritis\nJ Barton et al.\nArthritis Care & Research.\n2021 Sep 27 https://pubmed.ncbi.nlm.nih.gov/34569172/"
+  },
+  {
+    "objectID": "lessons/01_intro_to_data/01_intro_to_data.html#measures-of-center-mean",
+    "href": "lessons/01_intro_to_data/01_intro_to_data.html#measures-of-center-mean",
+    "title": "Introduction to Data & Numerical Summaries",
+    "section": "Measures of center: mean",
+    "text": "Measures of center: mean\n\nSample mean: the average value of observations\n\\[\\bar{x} = \\frac{x_1+x_2+\\cdots+x_n}{n} = \\sum_{i=1}^{n}\\frac{x_i}{n}\\]\nwhere \\(x_1, x_2, \\ldots, x_n\\) represent the \\(n\\) observed values in a sample\n\n\nExample: What is the mean age in the toy dataset df defined earlier?\n\n\ndf\n\n  IDs gender  age     trt Veteran\n1   1   male 28.0 control   FALSE\n2   2 female 35.5       1    TRUE\n3   3   Male 31.0       1    TRUE\n\nmean(df$age)\n\n[1] 31.5"
+  },
+  {
+    "objectID": "lessons/01_intro_to_data/01_intro_to_data.html#measures-of-center-median",
+    "href": "lessons/01_intro_to_data/01_intro_to_data.html#measures-of-center-median",
+    "title": "Introduction to Data & Numerical Summaries",
+    "section": "Measures of center: median",
+    "text": "Measures of center: median\n\n\nThe median is the middle value of the observations in a sample.\nThe median is the 50th percentile, meaning\n\n50% of observations lie below and\n50% of observations lie above the median.\n\n\n\n\n\n\n\nIf the number of observations is\n\nodd: the median is the middle observed value\neven: the median is the average of the two middle observed values\n\n\n\n\n\ndf$age\n\n[1] 28.0 35.5 31.0\n\nmedian(df$age)\n\n[1] 31\n\nmedian(c(df$age, 67))\n\n[1] 33.25"
+  },
+  {
+    "objectID": "lessons/01_intro_to_data/01_intro_to_data.html#measures-of-center-mean-vs.-median",
+    "href": "lessons/01_intro_to_data/01_intro_to_data.html#measures-of-center-mean-vs.-median",
+    "title": "Introduction to Data & Numerical Summaries",
+    "section": "Measures of center: mean vs. median",
+    "text": "Measures of center: mean vs. median\n\n\nsummary(iris)\n\n  Sepal.Length    Sepal.Width     Petal.Length    Petal.Width   \n Min.   :4.300   Min.   :2.000   Min.   :1.000   Min.   :0.100  \n 1st Qu.:5.100   1st Qu.:2.800   1st Qu.:1.600   1st Qu.:0.300  \n Median :5.800   Median :3.000   Median :4.350   Median :1.300  \n Mean   :5.843   Mean   :3.057   Mean   :3.758   Mean   :1.199  \n 3rd Qu.:6.400   3rd Qu.:3.300   3rd Qu.:5.100   3rd Qu.:1.800  \n Max.   :7.900   Max.   :4.400   Max.   :6.900   Max.   :2.500  \n       Species  \n setosa    :50  \n versicolor:50  \n virginica :50"
+  },
+  {
+    "objectID": "lessons/01_intro_to_data/01_intro_to_data.html#measures-of-center-mode",
+    "href": "lessons/01_intro_to_data/01_intro_to_data.html#measures-of-center-mode",
+    "title": "Introduction to Data & Numerical Summaries",
+    "section": "Measures of center: mode",
+    "text": "Measures of center: mode\nmode: the most frequent value in a dataset"
+  },
+  {
+    "objectID": "lessons/01_intro_to_data/01_intro_to_data.html#measures-of-spread-standard-deviation-sd-13",
+    "href": "lessons/01_intro_to_data/01_intro_to_data.html#measures-of-spread-standard-deviation-sd-13",
+    "title": "Introduction to Data & Numerical Summaries",
+    "section": "Measures of spread: standard deviation (SD) (1/3)",
+    "text": "Measures of spread: standard deviation (SD) (1/3)\nstandard deviation is (approximately) the average distance between a typical observation and the mean\n\nAn observation’s deviation is the distance between its value \\(x\\) and the sample mean \\(\\bar{x}\\): deviation = \\(x - \\bar{x}\\)."
+  },
+  {
+    "objectID": "lessons/01_intro_to_data/01_intro_to_data.html#measures-of-spread-sd-23",
+    "href": "lessons/01_intro_to_data/01_intro_to_data.html#measures-of-spread-sd-23",
+    "title": "Introduction to Data & Numerical Summaries",
+    "section": "Measures of spread: SD (2/3)",
+    "text": "Measures of spread: SD (2/3)\n\nThe sample variance \\(s^2\\) is the sum of squared deviations divided by the number of observations minus 1.\n\n\\[\ns^2 =\n\\frac{(x_1 - \\bar{x})^2 + (x_2 - \\bar{x})^2 + \\cdots + (x_n - \\bar{x})^2}{n - 1}\n=\n\\sum_{i=1}^{n} \\frac{(x_i - \\bar{x})^2}{n - 1}\n\\] where \\(x_1, x_2, \\dots, x_n\\) represent the \\(n\\) observed values.\n \n\nThe standard deviation \\(s\\) (or \\(sd\\)) is the square root of the variance.\n\n\\[\ns\n= \\sqrt{s^2}\n= \\sqrt{\\frac{1}{n - 1}\\sum_{i=1}^{n}(x_i - \\bar{x})^2}\n\\]"
+  },
+  {
+    "objectID": "lessons/01_intro_to_data/01_intro_to_data.html#measures-of-spread-sd-33",
+    "href": "lessons/01_intro_to_data/01_intro_to_data.html#measures-of-spread-sd-33",
+    "title": "Introduction to Data & Numerical Summaries",
+    "section": "Measures of spread: SD (3/3)",
+    "text": "Measures of spread: SD (3/3)\n\n\n\nLet’s calculate the sample standard deviation for our toy example\n\n\ndf$age\n\n[1] 28.0 35.5 31.0\n\n\n\n\nmean(df$age)\n\n[1] 31.5\n\nsd(df$age)\n\n[1] 3.774917\n\n\n\n\\(s = \\sqrt{\\sum_{i=1}^{n}\\frac{(x_i - \\bar{x})^2}{n-1}} =\\)"
+  },
+  {
+    "objectID": "lessons/01_intro_to_data/01_intro_to_data.html#empirical-rule-one-way-to-think-about-the-sd-12",
+    "href": "lessons/01_intro_to_data/01_intro_to_data.html#empirical-rule-one-way-to-think-about-the-sd-12",
+    "title": "Introduction to Data & Numerical Summaries",
+    "section": "Empirical Rule: one way to think about the SD (1/2)",
+    "text": "Empirical Rule: one way to think about the SD (1/2)\n\n\n\nFor symmetric bell-shaped data, about\n\n68% of the data are within 1 SD of the mean\n95% of the data are within 2 SD’s of the mean\n99.7% of the data are within 3 SD’s of the mean\n\nThese percentages are based off of percentages of a true normal distribution.\n\n\n\n\nhttps://statistics-made-easy.com/empirical-rule/"
+  },
+  {
+    "objectID": "lessons/01_intro_to_data/01_intro_to_data.html#empirical-rule-one-way-to-think-about-the-sd-22",
+    "href": "lessons/01_intro_to_data/01_intro_to_data.html#empirical-rule-one-way-to-think-about-the-sd-22",
+    "title": "Introduction to Data & Numerical Summaries",
+    "section": "Empirical Rule: one way to think about the SD (2/2)",
+    "text": "Empirical Rule: one way to think about the SD (2/2)\n\n\n\nhist(iris$Sepal.Width)\n\n\n\n\n\n\n\n\n\n\nmean(iris$Sepal.Width)\n\n[1] 3.057333\n\nsd(iris$Sepal.Width)\n\n[1] 0.4358663"
+  },
+  {
+    "objectID": "lessons/01_intro_to_data/01_intro_to_data.html#measures-of-spread-interquartile-range-iqr-12",
+    "href": "lessons/01_intro_to_data/01_intro_to_data.html#measures-of-spread-interquartile-range-iqr-12",
+    "title": "Introduction to Data & Numerical Summaries",
+    "section": "Measures of spread: interquartile range (IQR) (1/2)",
+    "text": "Measures of spread: interquartile range (IQR) (1/2)\nThe \\(p^{th}\\) percentile is the observation such that \\(p\\%\\) of the remaining observations fall below this observation.\n\nThe first quartile \\(Q_1\\) is the \\(25^{th}\\) percentile.\nThe second quartile \\(Q_2\\), i.e., the median, is the \\(50^{th}\\) percentile.\nThe third quartile \\(Q_3\\) is the \\(75^{th}\\) percentile.\n\nThe interquartile range (IQR) is the distance between the third and first quartiles. \\[IQR = Q_3 - Q_1\\]\n\nIQR is the width of the middle half of the data"
+  },
+  {
+    "objectID": "lessons/01_intro_to_data/01_intro_to_data.html#measures-of-spread-iqr-22",
+    "href": "lessons/01_intro_to_data/01_intro_to_data.html#measures-of-spread-iqr-22",
+    "title": "Introduction to Data & Numerical Summaries",
+    "section": "Measures of spread: IQR (2/2)",
+    "text": "Measures of spread: IQR (2/2)\n5 number summary\n\nsummary(iris$Sepal.Width)\n\n   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. \n  2.000   2.800   3.000   3.057   3.300   4.400 \n\n\n\n\n\n\n\n\n\n\n\n\n\n\nWhat is the IQR of the sepal widths?\n\nquantile(iris$Sepal.Width, c(.25, .75))\n\n25% 75% \n2.8 3.3 \n\ndiff(quantile(iris$Sepal.Width, c(.25, .75)))\n\n75% \n0.5 \n\nIQR(iris$Sepal.Width)\n\n[1] 0.5"
+  },
+  {
+    "objectID": "lessons/01_intro_to_data/01_intro_to_data.html#robust-estimates",
+    "href": "lessons/01_intro_to_data/01_intro_to_data.html#robust-estimates",
+    "title": "Introduction to Data & Numerical Summaries",
+    "section": "Robust estimates",
+    "text": "Robust estimates\nSummary statistics are called robust estimates if extreme observations (outliers) have little effect on their values\n\n\n\nEstimate\nRobust?\n\n\n\n\nSample mean\n❌\n\n\nMedian\n✅\n\n\nStandard deviation\n❌\n\n\nIQR\n✅\n\n\nRange\n❌\n\n\n\n\nFor samples with extreme values or skewed distributions, the median and IQR often provide a more stable summary of center and spread than the mean, standard deviation, or range.\nThe range depends only on the smallest and largest observations, so a single outlier can dramatically change its value."
+  },
+  {
+    "objectID": "lessons/01_intro_to_data/01_intro_to_data.html#post-class-survey",
+    "href": "lessons/01_intro_to_data/01_intro_to_data.html#post-class-survey",
+    "title": "Introduction to Data & Numerical Summaries",
+    "section": "Post-class survey",
+    "text": "Post-class survey\n\n\nPlease complete the post-class survey before you leave.\n\nChoose today’s class from the list.\nIt counts toward attendance and tells me what needs more explanation.\n\n\n\nOpen the post-class survey"
+  },
+  {
+    "objectID": "key_info/w1d1.html",
+    "href": "key_info/w1d1.html",
+    "title": "Week 1, Monday: Welcome & Introduction to Data",
+    "section": "",
+    "text": "Monday, January 04"
+  },
+  {
+    "objectID": "key_info/w1d1.html#overview",
+    "href": "key_info/w1d1.html#overview",
+    "title": "Week 1, Monday: Welcome & Introduction to Data",
+    "section": "Overview",
+    "text": "Overview\nWe start with course structure and expectations, then look at how data are collected and how to summarize numerical variables.\nBy the end of class, you should be able to:\n\ndescribe different types of data and how they are collected\ncompute and interpret basic numerical summaries (mean, median, SD, IQR)"
+  },
+  {
+    "objectID": "key_info/w1d1.html#before-class",
+    "href": "key_info/w1d1.html#before-class",
+    "title": "Week 1, Monday: Welcome & Introduction to Data",
+    "section": "Before class",
+    "text": "Before class\n\nTextbook sections 1.1–1.4"
+  },
+  {
+    "objectID": "key_info/w1d1.html#materials",
+    "href": "key_info/w1d1.html#materials",
+    "title": "Week 1, Monday: Welcome & Introduction to Data",
+    "section": "Materials",
+    "text": "Materials\nSlides\n\nLesson 0: Welcome\nLesson 1: Introduction to data & numerical summaries\n\nRecording\n\nPosted after class.\n\nMuddy points\n\nPosted after I review the post-class check-ins."
+  },
+  {
+    "objectID": "key_info/w1d1.html#course-background-survey",
+    "href": "key_info/w1d1.html#course-background-survey",
+    "title": "Week 1, Monday: Welcome & Introduction to Data",
+    "section": "Course background survey",
+    "text": "Course background survey\nPlease complete the Course Background Survey by Wednesday before class. It helps me tailor examples, pacing, and support. It is not graded."
+  },
+  {
+    "objectID": "key_info/w1d1.html#due",
+    "href": "key_info/w1d1.html#due",
+    "title": "Week 1, Monday: Welcome & Introduction to Data",
+    "section": "Due",
+    "text": "Due\n\nHW 0 due Sunday, January 10 at 11:00 PM (Homework)"
+  },
+  {
+    "objectID": "key_info/w1d1.html#post-class-survey",
+    "href": "key_info/w1d1.html#post-class-survey",
+    "title": "Week 1, Monday: Welcome & Introduction to Data",
+    "section": "Post-class survey",
+    "text": "Post-class survey\n\nOpen the post-class survey: choose today’s class from the list. Counts toward attendance and tells me what needs more explanation."
+  },
+  {
+    "objectID": "key_info/w1d1.html#looking-ahead",
+    "href": "key_info/w1d1.html#looking-ahead",
+    "title": "Week 1, Monday: Welcome & Introduction to Data",
+    "section": "Looking ahead",
+    "text": "Looking ahead\nWednesday: we finish numerical summaries and get set up in R, RStudio, and Quarto."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "BMSC 620: Introduction to Biostatistics",
+    "section": "",
+    "text": "Welcome to BMSC 620: Introduction to Biostatistics. This course introduces fundamental statistical methods commonly used in the biomedical and health sciences, with an emphasis on understanding, interpretation, and clear communication rather than mathematical derivations.\nWe will begin with descriptive statistics and graphical methods for summarizing data, followed by an introduction to basic probability concepts that motivate statistical inference. Key probability and sampling distributions, including the binomial, Poisson, and normal distributions, will be introduced as tools for understanding variability and uncertainty in data.\nThe course will then cover confidence intervals and hypothesis testing for one- and two-sample problems, using both parametric and nonparametric approaches. Additional topics include inference for proportions, analysis of two-way tables, one-way analysis of variance (ANOVA), correlation, and simple linear regression.\nThroughout the course, emphasis will be placed on selecting appropriate statistical methods, interpreting results, and communicating conclusions in a way that is accessible to audiences without formal statistical training. Students will gain hands-on experience using statistical software (R) for basic data management, visualization, and interpretation of output generated by statistical analyses, as well as for building reproducible analytical workflows.\nCourse materials and structure for BMSC 620 were developed by Emile Latour and informed by prior offerings taught by Meike Niederhausen and Nicky Wakim. Portions of the syllabus, resources, and instructional approach were adapted from their courses, with permission, and modified for this offering.\n\n\n\n\n Emile Latour, MS\n\n KCRB\n latour@ohsu.edu\n\n\n\nAll office hours use the same link: Join on Webex\nEmile  Thursday, 1:00–2:00 PM\nTAs (Maryam, Nic, and Yi)  Friday, 11:00 AM–12:00 PM\n\n\n\n Mondays, Wednesdays\n January 4–March 19\n 9:00 AM–10:30 AM\n In-person, RLSB 1S019\n\n\n\nE-mail is the best way to get in contact with me. I will try to respond to all course-related e-mails within 24 hours Monday-Friday.\n\n\n\n\n View the source on GitHub"
+  },
+  {
+    "objectID": "index.html#bmsc-620-introduction-to-biostatistics",
+    "href": "index.html#bmsc-620-introduction-to-biostatistics",
+    "title": "BMSC 620: Introduction to Biostatistics",
+    "section": "",
+    "text": "Welcome to BMSC 620: Introduction to Biostatistics. This course introduces fundamental statistical methods commonly used in the biomedical and health sciences, with an emphasis on understanding, interpretation, and clear communication rather than mathematical derivations.\nWe will begin with descriptive statistics and graphical methods for summarizing data, followed by an introduction to basic probability concepts that motivate statistical inference. Key probability and sampling distributions, including the binomial, Poisson, and normal distributions, will be introduced as tools for understanding variability and uncertainty in data.\nThe course will then cover confidence intervals and hypothesis testing for one- and two-sample problems, using both parametric and nonparametric approaches. Additional topics include inference for proportions, analysis of two-way tables, one-way analysis of variance (ANOVA), correlation, and simple linear regression.\nThroughout the course, emphasis will be placed on selecting appropriate statistical methods, interpreting results, and communicating conclusions in a way that is accessible to audiences without formal statistical training. Students will gain hands-on experience using statistical software (R) for basic data management, visualization, and interpretation of output generated by statistical analyses, as well as for building reproducible analytical workflows.\nCourse materials and structure for BMSC 620 were developed by Emile Latour and informed by prior offerings taught by Meike Niederhausen and Nicky Wakim. Portions of the syllabus, resources, and instructional approach were adapted from their courses, with permission, and modified for this offering.\n\n\n\n\n Emile Latour, MS\n\n KCRB\n latour@ohsu.edu\n\n\n\nAll office hours use the same link: Join on Webex\nEmile  Thursday, 1:00–2:00 PM\nTAs (Maryam, Nic, and Yi)  Friday, 11:00 AM–12:00 PM\n\n\n\n Mondays, Wednesdays\n January 4–March 19\n 9:00 AM–10:30 AM\n In-person, RLSB 1S019\n\n\n\nE-mail is the best way to get in contact with me. I will try to respond to all course-related e-mails within 24 hours Monday-Friday.\n\n\n\n\n View the source on GitHub"
+  },
+  {
+    "objectID": "exams.html",
+    "href": "exams.html",
+    "title": "Exams",
+    "section": "",
+    "text": "Both exams are take-home, open-note, and completed independently. Exam files and submission are on Sakai. See the Syllabus for full exam policies, including the policy on AI tools and late submissions."
+  },
+  {
+    "objectID": "exams.html#midterm-exam",
+    "href": "exams.html#midterm-exam",
+    "title": "Exams",
+    "section": "Midterm exam",
+    "text": "Midterm exam\nAvailable: Wednesday, February 17 through Monday, February 22\nCovers: Lessons 1–12\nTime to budget: 3–5 hours (you don’t need to complete it in one sitting)\nReview materials: Posted closer to the exam."
+  },
+  {
+    "objectID": "exams.html#final-exam",
+    "href": "exams.html#final-exam",
+    "title": "Exams",
+    "section": "Final exam",
+    "text": "Final exam\nAvailable: Monday, March 15 through Friday, March 19\nCovers: Cumulative, with an emphasis on material after the midterm\nTime to budget: 4–6 hours (you don’t need to complete it in one sitting)\nReview materials: Posted closer to the exam."
+  },
+  {
+    "objectID": "exams.html#submitting-your-exam",
+    "href": "exams.html#submitting-your-exam",
+    "title": "Exams",
+    "section": "Submitting your exam",
+    "text": "Submitting your exam\nUpload both files to Sakai:\n\nYour .qmd source file\nThe rendered .html file\n\nFile naming: Lastname_FirstInitial_Midterm or Lastname_FirstInitial_Final (e.g., Smith_J_Midterm.qmd and Smith_J_Midterm.html)"
+  },
+  {
+    "objectID": "exams.html#reminders",
+    "href": "exams.html#reminders",
+    "title": "Exams",
+    "section": "Reminders",
+    "text": "Reminders\n\nOpen book/notes: You may use course materials, the course website, R documentation, and your notes.\nWork independently: You may discuss general concepts with classmates, but do not share code, written responses, or solutions.\nAI tools: Limited use only, such as clarifying an R error message. AI tools may not be used to generate solutions, interpret results, or write responses.\nCheck before submitting: Make sure your document renders to HTML without errors."
+  },
+  {
+    "objectID": "homework.html",
+    "href": "homework.html",
+    "title": "Homework",
+    "section": "",
+    "text": "NoteFile naming and submission\n\n\n\nFile naming: Lastname_FirstInitial_HW## (example: Latour_E_HW01)\nSubmit both files on Sakai:\n\nLastname_FirstInitial_HW##.qmd\nLastname_FirstInitial_HW##.html\nHomework assignments are due on Sundays at 11:00 pm unless otherwise noted.\nStart from the provided .qmd template for each assignment."
+  },
+  {
+    "objectID": "homework.html#homework-schedule",
+    "href": "homework.html#homework-schedule",
+    "title": "Homework",
+    "section": "Homework schedule",
+    "text": "Homework schedule\nAll homework files are distributed through OneDrive. Each homework link contains everything you need for that assignment. Links will appear here as assignments are posted. Due dates are tentative until the term begins; the Schedule and Sakai have the final dates.\nHomework solutions will be posted in Sakai after the submission deadline. These are provided for review and learning purposes.\n\n\n\nHW\nDue (@ 11 pm)\nFiles\nPreview\n\n\n\n\n0\nSun, 01/10\nPosted soon\nPosted soon\n\n\n1\nSun, 01/17\nPosted soon\nPosted soon\n\n\n2\nSun, 01/31\nPosted soon\nPosted soon\n\n\n3\nSun, 02/07\nPosted soon\nPosted soon\n\n\n4\nSun, 02/14\nPosted soon\nPosted soon\n\n\n5\nTue, 02/16\nPosted soon\nPosted soon\n\n\n6\nSun, 02/28\nPosted soon\nPosted soon\n\n\n7\nSun, 03/07\nPosted soon\nPosted soon\n\n\n8\nSun, 03/14\nPosted soon\nPosted soon"
+  },
+  {
+    "objectID": "homework.html#grading-rubric-10-points",
+    "href": "homework.html#grading-rubric-10-points",
+    "title": "Homework",
+    "section": "Grading rubric (10 points)",
+    "text": "Grading rubric (10 points)\nEach homework is graded on a 10-point scale:\n\nSubstantial completion (6 points): ~75-80% of parts attempted with a genuine effort\nDemonstrated process (2 points): relevant work shown; R code included when used\nInterpretation and communication (2 points): brief written interpretation in context when appropriate\n\nHomework is graded primarily for effort, reasoning, and clarity, not strict correctness. See the Syllabus for full details.\n\nLate homework\nLate homework is accepted for partial credit (up to 80% of total points).\nFeedback is provided only for homework submitted on time."
+  },
+  {
+    "objectID": "instructors.html",
+    "href": "instructors.html",
+    "title": "Instructors",
+    "section": "",
+    "text": "Email: latour@ohsu.edu\nCampus location: KCRB\nPronouns: he/him/his\nName: Please feel free to call me Emile (pronounced “eh-MEEL” or “ah-MEEL”).\nLast name: Latour (pronounced “luh-TOOR”).\nBest way to contact me: Email is best for course logistics. Office hours are best for homework, R help, and concepts.\n\n\n\n\n\n\n\n\nEmail: alghezi@ohsu.edu\n\n\n\n\n\nEmail: lisi@ohsu.edu\n\n\n\n\n\nEmail: zyi@ohsu.edu\n\n\nNote: If you are unsure who to contact, email Emile and I will route your question."
+  },
+  {
+    "objectID": "instructors.html#teaching-team",
+    "href": "instructors.html#teaching-team",
+    "title": "Instructors",
+    "section": "",
+    "text": "Email: latour@ohsu.edu\nCampus location: KCRB\nPronouns: he/him/his\nName: Please feel free to call me Emile (pronounced “eh-MEEL” or “ah-MEEL”).\nLast name: Latour (pronounced “luh-TOOR”).\nBest way to contact me: Email is best for course logistics. Office hours are best for homework, R help, and concepts.\n\n\n\n\n\n\n\n\nEmail: alghezi@ohsu.edu\n\n\n\n\n\nEmail: lisi@ohsu.edu\n\n\n\n\n\nEmail: zyi@ohsu.edu\n\n\nNote: If you are unsure who to contact, email Emile and I will route your question."
+  },
+  {
+    "objectID": "instructors.html#office-hours",
+    "href": "instructors.html#office-hours",
+    "title": "Instructors",
+    "section": "Office hours",
+    "text": "Office hours\nAll office hours will be held via Webex unless otherwise noted. Everyone uses the same link: Join office hours on Webex.\n\nEmile (Instructor)\n\nTime: Thursday, 1:00-2:00 PM\n\n\n\nTeaching assistant(s)\nMaryam, Nic, and Yi take turns holding the weekly TA office hour.\n\nTime: Friday, 11:00 AM–12:00 PM"
+  },
+  {
+    "objectID": "instructors.html#what-to-contact-us-about",
+    "href": "instructors.html#what-to-contact-us-about",
+    "title": "Instructors",
+    "section": "What to contact us about",
+    "text": "What to contact us about\n\nEmile (Instructor): course policies, grading questions, accommodations, schedule issues, and anything sensitive or private.\nTAs: homework questions, practice problems, and R troubleshooting."
+  },
+  {
+    "objectID": "lessons/00_welcome/00_welcome.html#welcome-to-bmsc-620",
+    "href": "lessons/00_welcome/00_welcome.html#welcome-to-bmsc-620",
+    "title": "Welcome to BMSC 620",
+    "section": "Welcome to BMSC 620",
+    "text": "Welcome to BMSC 620\n\nEmile Latour, MS\nBiostatistician, OHSU Knight Cancer Institute\n \nThis course builds on prior versions developed by\nMeike Niederhausen and Nicky Wakim, with updates and revisions for Winter 2027."
+  },
+  {
+    "objectID": "lessons/00_welcome/00_welcome.html#some-important-tasks",
+    "href": "lessons/00_welcome/00_welcome.html#some-important-tasks",
+    "title": "Welcome to BMSC 620",
+    "section": "Some important tasks",
+    "text": "Some important tasks\n\n\nBookmark the course website\nhttps://emilelatour.github.io/BMSC_620_W26/\n\n \n\nComplete Homework 0 by Sunday at 11:00 pm\n\nGet comfortable with RStudio and Quarto\nMake sure you can render a document successfully\nThis assignment is graded for completion only\n\n\n \n\nMake sure you have access to the textbook\n\nDetails are posted on the course website"
+  },
+  {
+    "objectID": "lessons/00_welcome/00_welcome.html#lets-visit-the-website-homepage",
+    "href": "lessons/00_welcome/00_welcome.html#lets-visit-the-website-homepage",
+    "title": "Welcome to BMSC 620",
+    "section": "Let’s visit the website: Homepage",
+    "text": "Let’s visit the website: Homepage"
+  },
+  {
+    "objectID": "lessons/00_welcome/00_welcome.html#course-information-on-the-website",
+    "href": "lessons/00_welcome/00_welcome.html#course-information-on-the-website",
+    "title": "Welcome to BMSC 620",
+    "section": "Course information on the website",
+    "text": "Course information on the website\n\nSyllabus\n\nWhat this course is about\nHow grading and homework work\nExams, attendance, and course policies\n\nInstructors\n\nContact information\nOffice hours\nHow to get help\n\nResources\n\nR and RStudio installation instructions\nCourse materials and datasets\nAdditional support resources"
+  },
+  {
+    "objectID": "lessons/00_welcome/00_welcome.html#lets-visit-the-website-syllabus",
+    "href": "lessons/00_welcome/00_welcome.html#lets-visit-the-website-syllabus",
+    "title": "Welcome to BMSC 620",
+    "section": "Let’s visit the website: Syllabus",
+    "text": "Let’s visit the website: Syllabus"
+  },
+  {
+    "objectID": "lessons/00_welcome/00_welcome.html#lets-visit-the-website-instructors",
+    "href": "lessons/00_welcome/00_welcome.html#lets-visit-the-website-instructors",
+    "title": "Welcome to BMSC 620",
+    "section": "Let’s visit the website: Instructors",
+    "text": "Let’s visit the website: Instructors"
+  },
+  {
+    "objectID": "lessons/00_welcome/00_welcome.html#lets-visit-the-website-resources",
+    "href": "lessons/00_welcome/00_welcome.html#lets-visit-the-website-resources",
+    "title": "Welcome to BMSC 620",
+    "section": "Let’s visit the website: Resources",
+    "text": "Let’s visit the website: Resources"
+  },
+  {
+    "objectID": "lessons/00_welcome/00_welcome.html#how-this-course-runs-on-the-website",
+    "href": "lessons/00_welcome/00_welcome.html#how-this-course-runs-on-the-website",
+    "title": "Welcome to BMSC 620",
+    "section": "How this course runs on the website",
+    "text": "How this course runs on the website\n\nSchedule\n\nBig-picture view of topics and due dates\nUpdated if anything changes\n\nWeekly materials\n\nWhat to read or review\nSlides, code, and links for each class\n\nHomework\n\nAssignment templates\nDue dates and grading expectations\n\nExams\n\nMidterm and final format\nTiming, coverage, and policies"
+  },
+  {
+    "objectID": "lessons/00_welcome/00_welcome.html#lets-visit-the-website-schedule",
+    "href": "lessons/00_welcome/00_welcome.html#lets-visit-the-website-schedule",
+    "title": "Welcome to BMSC 620",
+    "section": "Let’s visit the website: Schedule",
+    "text": "Let’s visit the website: Schedule"
+  },
+  {
+    "objectID": "lessons/00_welcome/00_welcome.html#lets-visit-the-website-weekly-materials",
+    "href": "lessons/00_welcome/00_welcome.html#lets-visit-the-website-weekly-materials",
+    "title": "Welcome to BMSC 620",
+    "section": "Let’s visit the website: Weekly materials",
+    "text": "Let’s visit the website: Weekly materials"
+  },
+  {
+    "objectID": "lessons/00_welcome/00_welcome.html#lets-visit-the-website-homework",
+    "href": "lessons/00_welcome/00_welcome.html#lets-visit-the-website-homework",
+    "title": "Welcome to BMSC 620",
+    "section": "Let’s visit the website: Homework",
+    "text": "Let’s visit the website: Homework"
+  },
+  {
+    "objectID": "lessons/00_welcome/00_welcome.html#lets-visit-the-website-exams",
+    "href": "lessons/00_welcome/00_welcome.html#lets-visit-the-website-exams",
+    "title": "Welcome to BMSC 620",
+    "section": "Let’s visit the website: Exams",
+    "text": "Let’s visit the website: Exams"
+  },
+  {
+    "objectID": "lessons/00_welcome/00_welcome.html#structure-for-this-course",
+    "href": "lessons/00_welcome/00_welcome.html#structure-for-this-course",
+    "title": "Welcome to BMSC 620",
+    "section": "Structure for this course",
+    "text": "Structure for this course\n\nLearning the core tools to understand and interpret statistics\n\n \n\nSome pieces may feel abstract or disconnected at first — that’s normal\n\n \n\nThe goal is to build a toolbox that lets you analyze data and explain what the results mean"
+  },
+  {
+    "objectID": "lessons/00_welcome/00_welcome.html#let-me-know-if-you-have-questions",
+    "href": "lessons/00_welcome/00_welcome.html#let-me-know-if-you-have-questions",
+    "title": "Welcome to BMSC 620",
+    "section": "Let me know if you have questions",
+    "text": "Let me know if you have questions\nOr if you notice:\n\nsomething unclear\nsomething confusing\nor something that contradicts the course site"
+  },
+  {
+    "objectID": "lessons/00_welcome/00_welcome.html#thats-it-for-logistics",
+    "href": "lessons/00_welcome/00_welcome.html#thats-it-for-logistics",
+    "title": "Welcome to BMSC 620",
+    "section": "That’s it for logistics",
+    "text": "That’s it for logistics\n\nThe course website is your home base\nHomework 0 is due Sunday at 11:00 pm\nReach out early if something is confusing\n\nLet’s shift gears and start the course."
+  },
+  {
+    "objectID": "lessons/00_welcome/00_welcome.html#post-class-survey",
+    "href": "lessons/00_welcome/00_welcome.html#post-class-survey",
+    "title": "Welcome to BMSC 620",
+    "section": "Post-class survey",
+    "text": "Post-class survey\n\n\nPlease complete the post-class survey before you leave.\n\nChoose today’s class from the list.\nIt counts toward attendance and tells me what needs more explanation.\n\n\n\nOpen the post-class survey"
+  },
+  {
+    "objectID": "resources.html",
+    "href": "resources.html",
+    "title": "Resources",
+    "section": "",
+    "text": "This page contains links to course materials, software setup, and shared resources. I will update it throughout the term."
+  },
+  {
+    "objectID": "resources.html#textbook-and-readings",
+    "href": "resources.html#textbook-and-readings",
+    "title": "Resources",
+    "section": "Textbook and readings",
+    "text": "Textbook and readings\n\nPrimary textbook\nIntroductory Statistics for the Life and Biomedical Sciences by Julie Vu and David Harrington\n\nThe textbook website is https://openintro.org/book/biostat/\nThe full PDF is free (with an optional contribution).\nA tablet-friendly PDF version with smaller margins is also available and may be easier to read.\n\n\n\nSupplementary reading (optional)\n\nAn Introduction to R (free pdf)"
+  },
+  {
+    "objectID": "resources.html#course-platforms",
+    "href": "resources.html#course-platforms",
+    "title": "Resources",
+    "section": "Course platforms",
+    "text": "Course platforms\n\nSakai\nAssignments, submissions, and grades will be managed through Sakai, OHSU’s learning management system.\nLinks to Sakai assignments will be provided on this website.\n\n\nShared course folder (OneDrive)\nA shared OneDrive folder will be used to distribute datasets, handouts, and other course files that do not live directly on this website.\n\nThe folder will include datasets used in class and on homework.\nFiles will be organized by topic or week.\nLinks to specific files may also appear on the Schedule page.\n\nLink to class OneDrive folder\n\n\nOffice hours platform\nWebex will be used for virtual office hours when applicable.\nTo help sessions run smoothly:\n\nPlease stay muted until you want to ask a question.\nUse the chat to indicate when you have a question.\nVideo is encouraged but not required."
+  },
+  {
+    "objectID": "resources.html#statistical-software",
+    "href": "resources.html#statistical-software",
+    "title": "Resources",
+    "section": "Statistical software",
+    "text": "Statistical software\nWe will use R and RStudio for homework assignments and in-class examples.\nQuarto will be used for creating reproducible reports.\n\nInstallation\nPlease install the following software:\n\nR https://www.r-project.org/\nRStudio Desktop https://posit.co/download/rstudio-desktop/\nQuarto https://quarto.org/docs/get-started/\n\nHelpful installation documentation is available here: https://rstudio-education.github.io/hopr/starting.html\nAlso, this handout by Meike Neiderhausen which contains some good additional resources for R.\nI encourage you to install these before the first class. We will reserve time early in the term to troubleshoot installation issues.\nIf you run into problems, please email me and include:\n\nYour operating system (Windows or Mac)\nThe full error message (copy/paste or screenshot)\nWhat you have already tried\n\n\n\nRStudio cheatsheets and shortcuts\nRStudio provides helpful reference materials for common tasks and packages.\n\nOfficial RStudio cheatsheets\nThese one-page reference guides are extremely helpful when learning R:\n\nAccess them in RStudio: Help → Cheatsheets\nOr download directly: https://posit.co/resources/cheatsheets/\n\nMost relevant for this course:\n\nRStudio IDE Cheat Sheet - Overview of RStudio interface and keyboard shortcuts\nData Transformation with dplyr - The verbs we use for data manipulation\nData Visualization with ggplot2 - Creating effective visualizations\nR Markdown Cheat Sheet - Also applies to Quarto documents\n\nI recommend printing or bookmarking the dplyr and ggplot2 cheatsheets - you’ll reference them frequently!\n\n\nKeyboard shortcuts\nLearning a few keyboard shortcuts will make your workflow much faster.\nView essential keyboard shortcuts - A quick reference for Mac and PC with the shortcuts you’ll use most.\nThe most important ones:\n\nCmd/Ctrl + Shift + M - Insert pipe %&gt;%\nCmd/Ctrl + Enter - Run current line/selection\nCmd/Ctrl + Shift + C - Comment/uncomment lines\n\nYou can view all available shortcuts in RStudio: Tools → Keyboard Shortcuts Help (or press Option/Alt + Shift + K)\n\n\n\nAdditional R resources (optional)\nThese resources are not required, but may be helpful if you want extra practice or alternative explanations.\n\nUseful online R resources\n\nR for the rest of us\nStatistical tools for high-throughput data analysis: ggplot2 essentials\nR-bloggers\nStack Overflow for troubleshooting\nR Graphical Manual\nQuick-R. Accessing the power of R\nR for SAS, STATA, and SPSS Users\nggplot2\nLearn R 4 free\nJoin a local R user groups\nLearning Machines\nData and Analytics for Research Training Program: Look at Modules with R coding language\n\n\n\nOnline R courses to complement or refresh material from class\n\nR for the rest of us\nCoursera: R programming\nedX: R basics\nData Carpentry for Biologists\nData Carpentry: For Ecologists\nPsychiatric R\nR coder"
+  },
+  {
+    "objectID": "resources.html#course-reference-materials",
+    "href": "resources.html#course-reference-materials",
+    "title": "Resources",
+    "section": "Course reference materials",
+    "text": "Course reference materials\nThese documents are intended as ongoing references throughout the course. Bookmark or download them for use on homework and exams.\n\nStatistical interpretation guide\nA checklist and worked example for writing up complete statistical results, including how to state hypotheses, what to report, and how to phrase conclusions.\nElements of a Complete Statistical Interpretation"
+  },
+  {
+    "objectID": "resources.html#weekly-materials",
+    "href": "resources.html#weekly-materials",
+    "title": "Resources",
+    "section": "Weekly materials",
+    "text": "Weekly materials\nLecture slides, datasets, and handouts will be linked from the Schedule page by week, with files hosted either on this website or in the shared OneDrive folder.\n\nAttribution note: Portions of this Resources page were adapted from course materials by Nicky Wakim, with permission, and modified for BMSC 620."
+  },
+  {
+    "objectID": "resources/interpretation_guide.html",
+    "href": "resources/interpretation_guide.html",
+    "title": "Elements of a Complete Statistical Interpretation",
+    "section": "",
+    "text": "Purpose\nThis guide summarizes what a complete statistical interpretation looks like in this course. Use it as a checklist when writing up results for homework and exams.\nThe goal is not to produce a rigid formula. It is to communicate your findings clearly enough that someone unfamiliar with your analysis could understand what you did, what you found, and what it means.\n\n\n\n\n\n\nTip\n\n\n\nWhen in doubt, ask yourself: Could someone read this and know exactly what test I ran, what I found, and what conclusion I drew? If yes, you are in good shape.\n\n\n\n\n\nStep 1: State Your Hypotheses\nAlways state your hypotheses explicitly before conducting a test. Do not leave the reader to infer them from your conclusion.\nHypotheses should be stated in terms of a population parameter, not sample statistics.\nExamples:\n\\[H_0: p = 0.5 \\quad \\text{versus} \\quad H_A: p \\neq 0.5\\]\n\\[H_0: p_1 = p_2 \\quad \\text{versus} \\quad H_A: p_1 \\neq p_2\\]\n\\[H_0: \\mu_1 = \\mu_2 \\quad \\text{versus} \\quad H_A: \\mu_1 \\neq \\mu_2\\]\n\\[H_0: \\text{There is no association between } X \\text{ and } Y \\quad \\text{versus} \\quad H_A: \\text{There is an association between } X \\text{ and } Y\\]\nFor regression contexts:\n\\[H_0: \\beta_1 = 0 \\quad \\text{versus} \\quad H_A: \\beta_1 \\neq 0\\]\n\n\n\nStep 2: Report the Key Results\nA complete write-up includes all of the following:\n\n\n\n\n\n\nChecklist\n\nThe test statistic and its type (e.g., \\(z\\), \\(t\\), \\(\\chi^2\\))\nThe \\(p\\)-value, rounded to 3 decimal places (e.g., \\(p = 0.032\\)). If the \\(p\\)-value is less than 0.001, it is acceptable to report \\(p &lt; 0.001\\) rather than the exact value.\nThe estimate of interest with units (e.g., a proportion, mean difference, odds ratio)\nA 95% confidence interval for that estimate, with units\nThe \\(\\alpha\\) level used for the decision\nA conclusion about the null hypothesis\n\n\n\n\nA note on transformed coefficients: Do not report untransformed coefficients when the parameter of interest is on a different scale. For example, in logistic regression, report the odds ratio (and its 95% CI), not the log odds.\n\n\n\nStep 3: Write Your Conclusion Carefully\nTwo important rules:\n\nWe do not “accept” the null hypothesis. We either reject \\(H_0\\) or fail to reject \\(H_0\\). A non-significant result does not prove the null is true — it means we did not find sufficient evidence against it. The study may simply have been underpowered.\nFrame your conclusion in the context of the problem. Don’t just say “we reject \\(H_0\\).” Say what that means for the research question, in plain language, with appropriate hedging.\n\n\n\n\nA Complete Example\nThe following example illustrates all of the required components. Each label (a) through (d) corresponds to a checklist item.\n\n\nIn a double-blind randomized clinical trial, there was a non-significant difference between the proportion of patients who died in the treatment and control groups (z-test, \\(z = -1.90\\); \\(p = 0.058\\)) (a).\nThe proportion of patients who died in the control group was 8.1% (95% CI: 6.1% to 10.0%), and the proportion who died in the treatment group was 5.6% (95% CI: 3.9% to 7.3%). The proportion of patients who died in the treatment group was 2.5 percentage points lower (95% CI: 0.1 percentage points higher to 5.1 percentage points lower) than in the control group (b).\nSince the \\(p\\)-value of 0.058 exceeds our pre-specified \\(\\alpha = 0.05\\) (c), there is marginal but insufficient evidence to conclude the true proportions differ, and we fail to reject the null hypothesis (d). We conclude there is not a statistically significant difference in mortality between the treatment and control groups.\n\n\nWhat each label represents:\n\n\n\n\n\n\n\n\nLabel\nComponent\nWhat was reported\n\n\n\n\n(a)\nTest statistic and \\(p\\)-value\n\\(z = -1.90\\), \\(p = 0.058\\), test type named\n\n\n(b)\nEstimate + 95% CI with units\nRisk difference = −2.5 percentage points (95% CI: −5.1 to 0.1 pp)\n\n\n(c)\n\\(\\alpha\\) level\nPre-specified \\(\\alpha = 0.05\\)\n\n\n(d)\nConclusion about \\(H_0\\)\nFail to reject \\(H_0\\); conclusion stated in context\n\n\n\n\n\n\nCommon Mistakes to Avoid\nSaying “we accept the null hypothesis”\n\n“We accept \\(H_0\\) and conclude there is no difference.”\n\nFailing to reject is not the same as proving the null is true. A study with low power might miss a real effect.\nOmitting the confidence interval\nThe \\(p\\)-value tells you whether a result is statistically significant. The confidence interval tells you how large the effect might plausibly be. Both are needed.\nReporting a difference without units\n\n“The treatment group had a lower proportion.”\n\nAlways specify the magnitude and units: “The treatment group had a proportion 2.5 percentage points lower (95% CI: 0.1 to 5.1 percentage points lower).”\nConfusing “percent” and “percentage points”\nA change from 8.1% to 5.6% is a difference of 2.5 percentage points (absolute) and a 31% relative reduction. These are not interchangeable. In most homework write-ups, you will report the absolute difference in percentage points.\nForgetting to name the test\nAlways identify what test you used: z-test, two-sample t-test, chi-squared test of independence, etc.\n\n\n\nQuick Reference: Grading Criteria\nRecall that the interpretation and communication criterion in this course (2 points) looks for:\n\nAnswers include written interpretation where appropriate, with an attempt to explain results in context (e.g., direction, magnitude, units, or meaning of statistical output).\n\nUsing this guide as a checklist will help you meet that criterion consistently.\n\n\n\n\n Back to top"
+  },
+  {
+    "objectID": "schedule.html",
+    "href": "schedule.html",
+    "title": "Course Schedule",
+    "section": "",
+    "text": "Week\n\n\nDate\n\n\nLesson\n\n\nTopic\n\n\nReadings\n\n\nKey Info\n\n\nSlides\n\n\nCode-along\n\n\nRecording\n\n\n\n\n\n\n1\n\n\nMon, 01/04\n\n\n0\n\n\nWelcome\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n1\n\n\nIntro to data & numerical summaries\n\n\n1.1-1.4\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nWed, 01/06\n\n\n2\n\n\nIntro to data & numerical summaries, continued\n\n\n1.1-1.4\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nR01\n\n\nIntro to R, RStudio, and Quarto\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nSun, 01/10\n\n\n\n\nHW 0 due @ 11 pm\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n2\n\n\nMon, 01/11\n\n\n4\n\n\nSummarizing categorical data: tables and plots\n\n\n1.5-1.7\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nR02\n\n\nR basics and data summaries\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nWed, 01/13\n\n\n6\n\n\nProbability and conditional probability\n\n\n2.1-2.4\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nR03\n\n\nProjects, file paths, and reading data\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nSun, 01/17\n\n\n\n\nHW 1 due @ 11 pm\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n3\n\n\nMon, 01/18\n\n\n\n\nNo class: Martin Luther King Jr. Day\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n7\n\n\nBayes’ theorem (recorded lecture)\n\n\n2.2\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nWed, 01/20\n\n\n8a\n\n\nEDA, part 1: data wrangling and summaries\n\n\n1.5-1.7\n\n\n\n\n\n\n\n\n\n\n\n\n4\n\n\nMon, 01/25\n\n\n8b\n\n\nEDA, part 2: data visualization with ggplot2\n\n\n1.5-1.7\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nR04\n\n\nReproducible reports in Quarto\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nWed, 01/27\n\n\n9\n\n\nRandom variables and the binomial distribution\n\n\n3.1-3.2\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nSun, 01/31\n\n\n\n\nHW 2 due @ 11 pm\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n5\n\n\nMon, 02/01\n\n\n10\n\n\nNormal and Poisson distributions\n\n\n3.3-3.4\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nWed, 02/03\n\n\n11\n\n\nSampling distributions and confidence intervals\n\n\n4.1-4.2\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nSun, 02/07\n\n\n\n\nHW 3 due @ 11 pm\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n6\n\n\nMon, 02/08\n\n\n12\n\n\nHypothesis testing and one-sample t-tests\n\n\n4.3, 5.1\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nWed, 02/10\n\n\n13\n\n\nComparing two means: paired and independent samples\n\n\n5.2-5.3\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nR05\n\n\nFactors and reshaping data\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nSun, 02/14\n\n\n\n\nHW 4 due @ 11 pm\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n7\n\n\nMon, 02/15\n\n\n\n\nNo class: Presidents Day\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nTue, 02/16\n\n\n\n\nHW 5 due @ 11 pm\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nWed, 02/17\n\n\n14\n\n\nMidterm review\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nMidterm opens @ 3 pm (covers Lessons 1–12)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n8\n\n\nMon, 02/22\n\n\n\n\nMidterm closes @ 11 pm\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n15\n\n\nPower and sample size\n\n\n5.4\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nWed, 02/24\n\n\n16\n\n\nInference for proportions and 2×2 tables\n\n\n8.1-8.2\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nSun, 02/28\n\n\n\n\nHW 6 due @ 11 pm\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n9\n\n\nMon, 03/01\n\n\n17\n\n\nChi-squared tests and Fisher’s exact test\n\n\n8.3-8.4\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nWed, 03/03\n\n\n18\n\n\nPower for proportions and correlated proportions\n\n\nNot in textbook\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n19\n\n\nComparing means with ANOVA\n\n\n5.5, extra\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nSun, 03/07\n\n\n\n\nHW 7 due @ 11 pm\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n10\n\n\nMon, 03/08\n\n\n20\n\n\nNonparametric tests\n\n\nExtra\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nGuest talk: Animal studies and small samples (Byung Park, 10:00–10:30)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nR06\n\n\nVisual communication with ggplot2 (self-paced)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nWed, 03/10\n\n\n21\n\n\nCorrelation and simple linear regression\n\n\n1.6, 6.1-6.4\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nGuest talk: RNA-seq and single-cell data (Lina Gao, 10:00–10:30)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nR07\n\n\nTables and formatted output (self-paced)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nSun, 03/14\n\n\n\n\nHW 8 due @ 11 pm\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n11\n\n\nMon, 03/15\n\n\n22\n\n\nFinal exam review\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nFinal exam opens @ 3 pm (cumulative, emphasis on Lessons 13–21)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nWed, 03/17\n\n\n23\n\n\nOdds & ends (multiple regression, animal studies, a real collaboration)\n\n\n7.1\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nFri, 03/19\n\n\n\n\nFinal exam closes @ 5 pm\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n Back to top"
+  }
+]
