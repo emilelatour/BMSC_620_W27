@@ -1,0 +1,15 @@
+{
+  "hash": "7f2127174488bc6be6d06424452da73b",
+  "result": {
+    "engine": "knitr",
+    "markdown": "---\ntitle: \"Week 1, Monday: Welcome & Introduction to Data\"\nsubtitle: \"Key info\"\ntoc: true\n---\n\n\n\n**Monday\\, January 04**\n\n## Overview\n\nWe start with course structure and expectations, then look at how data are collected and how to summarize numerical variables.\n\nBy the end of class, you should be able to:\n\n- describe different types of data and how they are collected\n- compute and interpret basic numerical summaries (mean, median, SD, IQR)\n\n## Before class\n\n- Textbook sections 1.1–1.4\n\n## Materials\n\n**Slides**\n\n- [Lesson 0: Welcome](/lessons/00_welcome/00_welcome.qmd)\n- [Lesson 1: Introduction to data & numerical summaries](/lessons/01_intro_to_data/01_intro_to_data.qmd)\n\n**Recording**\n\n- *Posted after class.*\n\n**Muddy points**\n\n- *Posted after I review the post-class check-ins.*\n\n## Course background survey\n\nPlease complete the [Course Background Survey](https://forms.gle/zQwiDziKMRanYoBSA){target=\"_blank\"} by Wednesday before class. It helps me tailor examples, pacing, and support. It is not graded.\n\n## Due\n\n- **HW 0** due Sunday\\, January 10 at 11:00 PM ([Homework](/homework.qmd))\n\n## Post-class survey\n\n- [Open the post-class survey](https://docs.google.com/forms/d/e/1FAIpQLSdvCW0Un1SUjHjQyRDcPgoUWjtVPiO8FObBKFxLIrHqnKfIGA/viewform){target=\"_blank\"}: choose today's class from the list. Counts toward attendance and tells me what needs more explanation.\n\n## Looking ahead\n\nWednesday: we finish numerical summaries and get set up in R, RStudio, and Quarto.\n",
+    "supporting": [],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

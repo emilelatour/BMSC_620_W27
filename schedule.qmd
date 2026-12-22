@@ -28,9 +28,16 @@ get_date_string <- function(var_name) {
 ```{r build-table, echo=FALSE, message=FALSE, warning=FALSE, results='asis'}
 library(kableExtra)
 
+# A file's link shows only once the file is in the site.
+# post_class() (in post_class.R) moves files in from _staging/.
+only_if_posted <- function(path) {
+  if_else(path != "" & file.exists(here(path)), path, "")
+}
+
 # Load and process schedule data
 schedule_raw <- read_csv(here("schedule_data.csv"), show_col_types = FALSE) %>%
-  mutate(across(everything(), ~ ifelse(is.na(.), "", as.character(.))))
+  mutate(across(everything(), ~ ifelse(is.na(.), "", as.character(.)))) %>%
+  mutate(across(c(key_info, slides_qmd, slides_pdf, code_along), only_if_posted))
 
 # Find row numbers for important events
 important_row_indices <- which(

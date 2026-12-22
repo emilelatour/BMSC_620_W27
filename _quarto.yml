@@ -4,7 +4,7 @@ project:
     - "*.qmd"
     - "!code_along/"   # student code-alongs are downloaded as .qmd, not rendered
   resources:
-    - "code_along/*.qmd"
+    - "/code_along/*.qmd"   # leading slash: only posted files, not _staging/
   # execute-dir: project
   # output-dir: docs  # Uncomment if hosting on GitHub Pages via docs/ directory
 

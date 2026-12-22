@@ -26,7 +26,7 @@ Both exams are take-home, open-note, and completed independently. Exam files and
 
 **Available:** `{r} fmt_date(midterm_open, exam_fmt)` through `{r} fmt_date(midterm_due, exam_fmt)`
 
-**Covers:** TBA
+**Covers:** Lessons 1–12
 
 **Time to budget:** 3–5 hours (you don't need to complete it in one sitting)
 
