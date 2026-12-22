@@ -34,14 +34,19 @@ Throughout the course, emphasis will be placed on selecting appropriate statisti
 ::: {.g-col-12 .g-col-md-6 .g-col-lg-3}
 ### Office hours
 
-[Emile](https://ohsu.webex.com/meet/latour)
+All office hours use the same link: [Join on Webex](https://ohsu.webex.com/ohsu/j.php?MTID=mc45694f08edc19a2750fab79687ab2a2)
+
+**Emile**
 {{< iconify icon-park-solid time size=24px >}} Thursday, 1:00–2:00 PM
 
-[Joseph](https://ohsu.webex.com/meet/hwangjo)
-{{< iconify icon-park-solid time size=24px >}} Friday, 10:00-11:00 AM
+**Maryam**
+{{< iconify icon-park-solid time size=24px >}} Wednesday, 11:00 AM–12:00 PM
 
-[Nick](https://ohsu.webex.com/meet/chaiyach)
-{{< iconify icon-park-solid time size=24px >}} Wednesday, 1:00–2:00 PM
+**Nic**
+{{< iconify icon-park-solid time size=24px >}} TBD
+
+**Yi**
+{{< iconify icon-park-solid time size=24px >}} Friday, 11:00 AM–12:00 PM
 
 
 :::
@@ -51,13 +56,11 @@ Throughout the course, emphasis will be placed on selecting appropriate statisti
 
 {{< iconify fa6-solid calendar-days size=24px >}} Mondays, Wednesdays
 
-{{< iconify fa6-solid calendar size=24px >}} January 5–March 20
+{{< iconify fa6-solid calendar size=24px >}} January 4–March 19
 
 {{< iconify icon-park-solid time size=24px >}} 9:00 AM–10:30 AM
 
-{{< iconify fa6-solid person-chalkboard size=24px >}} In-person, RJH 4320
-
-**Note:** Class will meet in **MAC 3198** on **January 21** only.
+{{< iconify fa6-solid person-chalkboard size=24px >}} In-person, RLSB 1S019
 
 :::
 

@@ -1,5 +1,10 @@
 project:
   type: website
+  render:
+    - "*.qmd"
+    - "!code_along/"   # student code-alongs are downloaded as .qmd, not rendered
+  resources:
+    - "code_along/*.qmd"
   # execute-dir: project
   # output-dir: docs  # Uncomment if hosting on GitHub Pages via docs/ directory
 

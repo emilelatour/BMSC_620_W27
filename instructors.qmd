@@ -20,36 +20,41 @@ format:
 
 ### Teaching assistant(s)
 
-### Joseph Hwang (TA)
+### Maryam Al-Ghezi (TA)
 
-- **Email:** [hwangjo@ohsu.edu](mailto:hwangjo@ohsu.edu)
+- **Email:** [alghezi@ohsu.edu](mailto:alghezi@ohsu.edu)
 
-### Nick Chaiyachakorn (TA)
+### Nic Lisi (TA)
 
-- **Email:** [chaiyach@ohsu.edu](mailto:chaiyach@ohsu.edu)
+- **Email:** [lisi@ohsu.edu](mailto:lisi@ohsu.edu)
+
+### Yi Zhang (TA)
+
+- **Email:** [zyi@ohsu.edu](mailto:zyi@ohsu.edu)
 
 > Note: If you are unsure who to contact, email Emile and I will route your question.
 
 ## Office hours
 
-All office hours will be held via Webex unless otherwise noted.
+All office hours will be held via Webex unless otherwise noted. Everyone uses the same link: [Join office hours on Webex](https://ohsu.webex.com/ohsu/j.php?MTID=mc45694f08edc19a2750fab79687ab2a2).
 
 ### Emile (Instructor)
 
 -   **Time:** Thursday, 1:00-2:00 PM
--   **Webex:** <https://ohsu.webex.com/meet/latour>
 
 ### Teaching assistant(s)
 
-### Joseph (TA)
+### Maryam (TA)
 
-- **Time:** Friday, 10:00-11:00 AM
-- **Webex:** <https://ohsu.webex.com/meet/hwangjo>
+- **Time:** Wednesday, 11:00 AM–12:00 PM
 
-### Nick (TA)
+### Nic (TA)
 
-- **Time:** Wednesday, 1:00–2:00 PM
-- **Webex:** <https://ohsu.webex.com/meet/chaiyach>
+- **Time:** TBD
+
+### Yi (TA)
+
+- **Time:** Friday, 11:00 AM–12:00 PM
 
 ## What to contact us about
 

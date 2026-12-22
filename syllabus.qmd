@@ -13,7 +13,6 @@ format:
 
 - **Course website**: This site is the hub for schedules and materials. Assignments and grades will be managed in **Sakai**.
 - **Software**: We will use **R and RStudio** for homework and in-class examples. (Instructions will be posted on the Resources page.)
-- **One-day room change**: Class will meet in **MAC 3198 on January 21** only.
 
 # Course communication
 
@@ -55,14 +54,14 @@ See the [Instructors](instructors.qmd) page for contact information and office h
 # Meeting times and location
 
 - **Days**: Mondays and Wednesdays
-- **Dates**: January 5 – March 20, 2026
+- **Dates**: January 4 – March 19, 2027
 - **Time**: 9:00 AM – 10:30 AM
-- **Location**: RJH 4320 (except January 21 in MAC 3198)
+- **Location**: RLSB 1S019
 
 ### Known exceptions
 
-- Monday, January 19, 2026: Martin Luther King Jr. Day
-- Monday, February 16, 2026: Presidents Day
+- Monday, January 18, 2027: Martin Luther King Jr. Day
+- Monday, February 15, 2027: Presidents Day
 
 # Materials and software
 

@@ -4,9 +4,9 @@
 
 library(lubridate)
 
-# ---- Term settings (confirm before the term starts) --------------------------
+# ---- Term settings -----------------------------------------------------------
 
-term_start <- ymd("2027-01-04")  # Monday of week 1 (TBD: confirm)
+term_start <- ymd("2027-01-04")  # Monday of week 1 (term ends Fri 3/19/2027)
 n_weeks    <- 11
 
 # Homework is due this many days after the Monday of its week
@@ -59,6 +59,7 @@ fmt_date <- function(x, fmt = "%a, %m/%d") {
 }
 
 
+# ---- Date for Post-class survey ----------------------------------------------
 
 # for_svy <- tibble::tribble(
 #   ~week, ~day, ~class_vars,

@@ -69,6 +69,12 @@ schedule_formatted <- schedule_raw %>%
       TRUE ~ ""
     ),
     
+    `Code-along` = if_else(
+      !is.na(code_along) & code_along != "",
+      sprintf('<a href="%s" download="%s"><iconify-icon icon="mdi:code-braces-box" width="28" height="28"></iconify-icon></a>', code_along, basename(code_along)),
+      ""
+    ),
+
     Recording = if_else(
       !is.na(recording) & recording != "", 
       sprintf('<a href="%s" target="_blank"><iconify-icon icon="mdi:video" width="28" height="28"></iconify-icon></a>', recording), 
@@ -88,6 +94,7 @@ schedule_formatted <- schedule_raw %>%
     Readings = readings, 
     `Key Info`, 
     Slides, 
+    `Code-along`,
     Recording
   )
 
@@ -98,7 +105,7 @@ schedule_formatted %>%
   knitr::kable(
     format = "html",
     escape = FALSE,
-    align = c("c", "c", "c", "l", "c", "c", "c", "c"),
+    align = c("c", "c", "c", "l", "c", "c", "c", "c", "c"),
     table.attr = 'class="schedule-table"'
   ) %>%
   row_spec(important_row_indices, extra_css = "font-weight: bold; background-color: #f0f7ff;") %>%
