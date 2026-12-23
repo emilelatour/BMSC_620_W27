@@ -10,7 +10,10 @@
 #   post_class(c("w2d1", "w2d2"))       # a whole week
 #
 # Then, in the Terminal:
-#   quarto publish gh-pages
+#   rm -rf _site && quarto publish gh-pages
+#
+# Deleting _site first (it is only rendered output) keeps old files from an
+# earlier render from being published.
 #
 # Files are moved, not copied, so there is only ever one version to edit.
 # After posting, edit the file in lessons/, key_info/, or code_along/.
@@ -99,6 +102,6 @@ post_class <- function(class, dry_run = FALSE) {
 
   message("Posted ", paste(class, collapse = ", "), ":\n",
           paste0("  ", to_move, collapse = "\n"),
-          "\n\nNext, in the Terminal: quarto publish gh-pages")
+          "\n\nNext, in the Terminal: rm -rf _site && quarto publish gh-pages")
   invisible(to_move)
 }
