@@ -41,7 +41,7 @@ A shared OneDrive folder will be used to distribute datasets, handouts, and othe
 - Files will be organized by topic or week.
 - Links to specific files may also appear on the Schedule page.
 
-[Link to class OneDrive folder](https://ohsuitg-my.sharepoint.com/:f:/g/personal/latour_ohsu_edu/IgCzFL46JxYtQYOScuzb1OrIAfeUyniSwrT6HsHk6zlALVk?e=3JSQGX)
+[Link to class OneDrive folder](https://ohsuitg-my.sharepoint.com/:f:/g/personal/latour_ohsu_edu/cgoizs5HKqfRQoh2eInFQgJOEgUDnZBBZEiyhnLJX6gcexMfMA)
 
 ### Office hours platform
 
