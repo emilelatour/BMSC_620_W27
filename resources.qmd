@@ -69,7 +69,7 @@ Please install the following software:
 
 Helpful installation documentation is available here: <https://rstudio-education.github.io/hopr/starting.html>
 
-Also, this [handout](/resources/R Info.pdf) by Meike Neiderhausen which contains some good additional resources for R.
+Also, this [handout](/resources/R Info.pdf) by Meike Niederhausen contains some good additional resources for R.
 
 I encourage you to install these before the first class. We will reserve time early in the term to troubleshoot installation issues.
 
@@ -88,14 +88,14 @@ RStudio provides helpful reference materials for common tasks and packages.
 These one-page reference guides are extremely helpful when learning R:
 
 - Access them in RStudio: **Help → Cheatsheets**
-- Or download directly: <https://posit.co/resources/cheatsheets/>
+- Or download directly: <https://opensource.posit.co/resources/cheatsheets/>
 
 **Most relevant for this course:**
 
 - **RStudio IDE Cheat Sheet** - Overview of RStudio interface and keyboard shortcuts
 - **Data Transformation with dplyr** - The verbs we use for data manipulation
 - **Data Visualization with ggplot2** - Creating effective visualizations
-- **R Markdown Cheat Sheet** - Also applies to Quarto documents
+- **Publish and Share with Quarto** - Creating and formatting Quarto documents
 
 I recommend printing or bookmarking the dplyr and ggplot2 cheatsheets - you'll reference them frequently!
 
@@ -117,30 +117,20 @@ You can view all available shortcuts in RStudio: **Tools → Keyboard Shortcuts 
 
 These resources are not required, but may be helpful if you want extra practice or alternative explanations.
 
-#### Useful online R resources
+#### Learn or review R
 
--   [R for the rest of us](https://rfortherestofus.com/)
--   Statistical tools for high-throughput data analysis: [ggplot2 essentials](http://www.sthda.com/english/wiki/ggplot2-essentials#google_vignette)
--   [R-bloggers](http://www.r-bloggers.com/)
--   Stack Overflow for troubleshooting
--   [R Graphical Manual](https://www.imsbio.co.jp/RGM/R_image_list)
--   [Quick-R](http://www.statmethods.net/). Accessing the power of R
--   [R for SAS, STATA, and SPSS Users](http://r4stats.com/)
--   [ggplot2](https://ggplot2.tidyverse.org/)
--   [Learn R 4 free](https://www.learnr4free.com/en/index.html)
--   [Join a local R user groups](https://www.r-consortium.org/blog/2019/09/09/r-community-explorer-r-user-groups)
--   [Learning Machines](https://blog.ephorie.de/learning-r-the-ultimate-introduction-incl-machine-learning)
--   [Data and Analytics for Research Training Program: Look at Modules with R coding language](https://arcus.github.io/education_modules/list_of_modules)
+- [R for Graduate Students](https://bookdown.org/yih_huynh/Guide-to-R-Book/): written by a neuroscience PhD student for true beginners. It covers the tidyverse and `ggplot2`, and uses the same `%>%` pipe we use in class.
+- [R for Data Science (2e)](https://r4ds.hadley.nz/): the best single book for the tidyverse, free online. It uses the `|>` pipe, which works like the `%>%` we use in class.
+- [Data Carpentry: R for Ecologists](https://datacarpentry.github.io/R-ecology-lesson/): a one-day introduction for people new to programming.
+- [DART modules](https://arcus.github.io/education_modules/list_of_modules): short lessons on R basics, `dplyr`, `ggplot2`, and reshaping data, made for biomedical researchers.
+- [OHSU BERD R workshops](https://github.com/jminnier/berd_r_courses): slides and recordings by Jessica Minnier and Meike Niederhausen.
 
-#### Online R courses to complement or refresh material from class
+#### Look something up
 
--   [R for the rest of us](https://rfortherestofus.com/)
--   Coursera: [R programming](https://www.coursera.org/learn/r-programming)
--   edX: [R basics](https://www.edx.org/course/data-science-r-basics)
--   [Data Carpentry for Biologists](https://datacarpentry.github.io/semester-biology/)
--   Data Carpentry: [For Ecologists](https://datacarpentry.github.io/R-ecology-lesson/)
--   [Psychiatric R](https://psyteachr.github.io/)
--   [R coder](https://r-coder.com/)
+- [R Graph Gallery](https://r-graph-gallery.com/): example plots with code, organized by chart type.
+- [ggplot2 reference](https://ggplot2.tidyverse.org/): every function, with examples.
+- [Data Visualization: A Practical Introduction](https://socviz.co/): a book by Kieran Healy on how to choose and build good plots with `ggplot2`.
+- [OpenIntro Biostatistics labs](https://openintro.org/book/biostat/): R labs that go with our textbook. They use base R, so the code will look different from class.
 
 ## Course reference materials
 
