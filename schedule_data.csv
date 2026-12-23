@@ -12,19 +12,19 @@ week,date_var,lesson,topic,readings,key_info,slides_qmd,slides_pdf,code_along,re
 3,w3d1,,No class: Martin Luther King Jr. Day,,,,,,,holiday
 3,w3d1,7,Bayes' theorem (recorded lecture),2.2,key_info/w3d1.qmd,lessons/07_bayes_theorem/07_bayes_theorem.qmd,,,,lecture
 3,w3d2,8a,"EDA, part 1: data wrangling and summaries",1.5-1.7,key_info/w3d2.qmd,lessons/08a_eda_wrangling/08a_eda_wrangling.qmd,,code_along/08a_eda_wrangling_code_along.qmd,,lecture
+3,hw2,,HW 2 due @ 11 pm,,,,,,,due_date
 4,w4d1,8b,"EDA, part 2: data visualization with ggplot2",1.5-1.7,key_info/w4d1.qmd,lessons/08b_eda_data_viz/08b_eda_data_viz.qmd,,code_along/08b_eda_data_viz_code_along.qmd,,lecture
 4,w4d1,R04,Reproducible reports in Quarto,,,lessons/R04_quarto_reports/R04_quarto_reports.qmd,,code_along/R04_quarto_reports_code_along.qmd,,lab
 4,w4d2,9,Random variables and the binomial distribution,3.1-3.2,key_info/w4d2.qmd,lessons/09_random_variables_binomial/09_random_variables_binomial.qmd,,,,lecture
-4,hw2,,HW 2 due @ 11 pm,,,,,,,due_date
+4,hw3,,HW 3 due @ 11 pm,,,,,,,due_date
 5,w5d1,10,Normal and Poisson distributions,3.3-3.4,key_info/w5d1.qmd,lessons/10_normal_poisson/10_normal_poisson.qmd,,,,lecture
 5,w5d2,11,Sampling distributions and confidence intervals,4.1-4.2,key_info/w5d2.qmd,lessons/11_estimation_and_confidence_intervals/11_estimation_and_confidence_intervals.qmd,,,,lecture
-5,hw3,,HW 3 due @ 11 pm,,,,,,,due_date
+5,hw4,,HW 4 due @ 11 pm,,,,,,,due_date
 6,w6d1,12,Hypothesis testing and one-sample t-tests,"4.3, 5.1",key_info/w6d1.qmd,lessons/12_hypothesis_testing/12_hypothesis_testing.qmd,,,,lecture
 6,w6d2,13,Comparing two means: paired and independent samples,5.2-5.3,key_info/w6d2.qmd,lessons/13_comparing_two_means/13_comparing_two_means.qmd,,,,lecture
 6,w6d2,R05,Factors and reshaping data,,,lessons/R05_factors_and_reshaping/R05_factors_and_reshaping.qmd,,code_along/R05_factors_and_reshaping_code_along.qmd,,lab
-6,hw4,,HW 4 due @ 11 pm,,,,,,,due_date
+6,hw5,,HW 5 due @ 11 pm,,,,,,,due_date
 7,w7d1,,No class: Presidents Day,,,,,,,holiday
-7,hw5,,HW 5 due @ 11 pm,,,,,,,due_date
 7,w7d2,14,Midterm review,,key_info/w7d2.qmd,lessons/14_midterm_review/14_midterm_review.qmd,,,,lecture
 7,midterm_open,,Midterm opens @ 3 pm (covers Lessons 1–12),,,,,,,due_date
 8,midterm_due,,Midterm closes @ 11 pm,,,,,,,due_date

@@ -27,19 +27,15 @@ mlk_day       <- ymd("2027-01-18")
 presidents_day <- ymd("2027-02-15")
 
 # ---- Homework due dates ------------------------------------------------------
-# Week each assignment is due (draft W27 plan). HW 2 waits until both EDA
-# lessons (08a, 08b) are done; nothing is due during the midterm window or final week.
+# Week each assignment is due: one per week, with nothing due during the
+# midterm window (week 7) or final week. HW 5 is due before the midterm opens.
 # Creates hw0, ..., hw8.
 
-hw_due_week <- c(1, 2, 4, 5, 6, 7, 8, 9, 10)  # HW 0-8
+hw_due_week <- c(1, 2, 3, 4, 5, 6, 8, 9, 10)  # HW 0-8
 
 for (h in 0:8) {
   assign(paste0("hw", h), term_start + weeks(hw_due_week[h + 1] - 1) + hw_due_offset)
 }
-
-# Override: HW 5 is due Tuesday of week 7 (after Presidents Day, before the
-# midterm opens) so its solutions are out before the exam window.
-hw5 <- term_start + weeks(6) + days(1)
 
 # ---- Exams -------------------------------------------------------------------
 
