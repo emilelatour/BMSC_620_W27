@@ -20,7 +20,7 @@ source(here("class_dates.R"))
 exam_fmt <- "%A, %B %e"
 ```
 
-Both exams are take-home, open-note, and completed independently. Exam files and submission are on [Sakai](https://sakai.ohsu.edu/). See the [Syllabus](syllabus.qmd) for full exam policies, including the policy on AI tools and late submissions.
+Both exams are take-home, open-note, and completed independently. Exam files and submission are on [Brightspace](https://brightspace.ohsu.edu/d2l/login). See the [Syllabus](syllabus.qmd) for full exam policies, including the policy on AI tools and late submissions.
 
 ## Midterm exam
 
@@ -44,7 +44,7 @@ Both exams are take-home, open-note, and completed independently. Exam files and
 
 ## Submitting your exam
 
-Upload **both** files to Sakai:
+Upload **both** files to Brightspace:
 
 1. Your `.qmd` source file
 2. The rendered `.html` file

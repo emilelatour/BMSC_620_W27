@@ -56,7 +56,7 @@ due_weekday <- format(hw0, "%A")
 
 **File naming**: `Lastname_FirstInitial_HW##` (example: `Latour_E_HW01`)
 
-**Submit both** files on Sakai:
+**Submit both** files on Brightspace:
 
 -   Lastname_FirstInitial_HW##.qmd
 -   Lastname_FirstInitial_HW##.html
@@ -68,9 +68,9 @@ Start from the provided `.qmd` template for each assignment.
 
 ## Homework schedule
 
-All homework files are distributed through OneDrive. Each homework link contains everything you need for that assignment. Links will appear here as assignments are posted. Due dates are tentative until the term begins; the [Schedule](schedule.qmd) and Sakai have the final dates.
+All homework files are distributed through OneDrive. Each homework link contains everything you need for that assignment. Links will appear here as assignments are posted. Due dates are tentative until the term begins; the [Schedule](schedule.qmd) and Brightspace have the final dates.
 
-Homework solutions will be posted in Sakai after the submission deadline. These are provided for review and learning purposes.
+Homework solutions will be posted in Brightspace after the submission deadline. These are provided for review and learning purposes.
 
 ```{r hw-table, echo=FALSE, results='asis'}
 knitr::kable(hw_table, format = "pipe", align = "cccc")

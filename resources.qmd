@@ -27,11 +27,11 @@ This page contains links to course materials, software setup, and shared resourc
 
 ## Course platforms
 
-### Sakai
+### Brightspace
 
-Assignments, submissions, and grades will be managed through [Sakai](https://sakai.ohsu.edu/), OHSU's learning management system.
+Assignments, submissions, and grades will be managed through [Brightspace](https://brightspace.ohsu.edu/d2l/login), OHSU's learning management system.
 
-Links to Sakai assignments will be provided on this website.
+Links to Brightspace assignments will be provided on this website.
 
 ### Shared course folder (OneDrive)
 

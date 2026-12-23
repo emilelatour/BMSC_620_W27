@@ -11,13 +11,13 @@ format:
 
 # Key course info
 
-- **Course website**: This site is the hub for schedules and materials. Assignments and grades will be managed in **Sakai**.
+- **Course website**: This site is the hub for schedules and materials. Assignments and grades will be managed in [**Brightspace**](https://brightspace.ohsu.edu/d2l/login).
 - **Software**: We will use **R and RStudio** for homework and in-class examples. (Instructions will be posted on the Resources page.)
 
 # Course communication
 
 **Announcements**  
-For important or time-sensitive information (e.g., due date changes, clarifications, reminders), I will post announcements on **Sakai**. These announcements will also be delivered to your OHSU email address.
+For important or time-sensitive information (e.g., due date changes, clarifications, reminders), I will post announcements on **Brightspace**. To get them by email, open Notifications in Brightspace and make sure email is turned on for announcements.
 
 **General course questions**  
 It is normal to have questions about assignments, course materials, or logistics. Before emailing me, please check the course website and recent announcements, as many questions are shared by multiple students.
@@ -115,7 +115,7 @@ These policies are intended to provide flexibility for busy schedules while enco
 
 The midterm exam is a **take-home assessment** designed to evaluate your understanding of the material covered in the first half of the course. The emphasis is on **conceptual understanding, interpretation, and clear communication**, rather than speed or memorization.
 
-The midterm will be available for several days, with the exact release and due dates listed on the course schedule and in Sakai. The exam is designed to take approximately **3–5** hours to complete, though you may choose when and how to distribute that time during the availability window.
+The midterm will be available for several days, with the exact release and due dates listed on the course schedule and in Brightspace. The exam is designed to take approximately **3–5** hours to complete, though you may choose when and how to distribute that time during the availability window.
 
 #### Format and resources
 
@@ -137,7 +137,7 @@ Generative AI tools (e.g., ChatGPT, Claude) **may not be used on the exam** for 
 
 #### Submission and grading
 
-You will submit your midterm exam via Sakai. Instructions regarding file formats and submission details will be provided with the exam.
+You will submit your midterm exam via Brightspace. Instructions regarding file formats and submission details will be provided with the exam.
 
 The midterm will be graded based on correctness, reasoning, and clarity of interpretation. Partial credit will be awarded where appropriate.
 
@@ -150,7 +150,7 @@ The midterm will be graded based on correctness, reasoning, and clarity of inter
 
 The final exam is a **take-home assessment** designed to evaluate your ability to synthesize course concepts and communicate statistical results clearly and accurately. The exam is **cumulative**, with an emphasis on **material covered after the midterm**. As with the midterm, the emphasis is on **understanding, interpretation, and reasoning**, rather than speed or memorization.
 
-The final exam will be available for several days, with the exact release and due dates listed on the course schedule and in Sakai. The exam is designed to take approximately **4–6 hours** to complete, though you may choose when and how to distribute that time during the availability window.
+The final exam will be available for several days, with the exact release and due dates listed on the course schedule and in Brightspace. The exam is designed to take approximately **4–6 hours** to complete, though you may choose when and how to distribute that time during the availability window.
 
 #### Format and resources
 
@@ -177,7 +177,7 @@ Generative AI tools (e.g., ChatGPT, Claude) **may not be used on the exam** for 
 
 #### Submission and grading
 
-You will submit your final exam via Sakai. Instructions regarding file formats and submission details will be provided with the exam.
+You will submit your final exam via Brightspace. Instructions regarding file formats and submission details will be provided with the exam.
 
 The final exam will be graded based on correctness, reasoning, and clarity of interpretation. Partial credit will be awarded where appropriate.
 
@@ -257,11 +257,11 @@ All course materials (including slides, handouts, assignments, and exams) are co
 
 This includes publicly posting course materials or completed assignments online.
 
-Additional institutional copyright policies are provided elsewhere in Sakai.
+Additional institutional copyright policies are provided elsewhere in Brightspace.
 
 ### University resources
 
-Official institutional policies and student support resources (including accessibility services and academic support) are provided through Sakai. Please contact me if you have questions or need assistance accessing these resources.
+Official institutional policies and student support resources (including accessibility services and academic support) are provided through Brightspace. Please contact me if you have questions or need assistance accessing these resources.
 
 # Schedule
 
