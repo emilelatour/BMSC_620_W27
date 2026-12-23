@@ -116,8 +116,8 @@ schedule_formatted %>%
     table.attr = 'class="schedule-table"'
   ) %>%
   row_spec(important_row_indices, extra_css = "font-weight: bold; background-color: #f0f7ff;") %>%
-  cat()
-
+  cat() 
+  
 cat('</div>')
 
 ```

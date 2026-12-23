@@ -129,10 +129,6 @@ This course builds on prior versions developed by
   - Big-picture view of topics and due dates
   - Updated if anything changes
 
-- **Weekly materials**
-  - What to read or review
-  - Slides, code, and links for each class
-
 - **Homework**
   - Assignment templates
   - Due dates and grading expectations
