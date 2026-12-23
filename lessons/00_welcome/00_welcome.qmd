@@ -59,7 +59,7 @@ This course builds on prior versions developed by
 <br>
 
 - **Bookmark the course website**  
-  <https://emilelatour.github.io/BMSC_620_W26/>
+  <https://emilelatour.github.io/BMSC_620_W27/>
   
 &nbsp;
 
@@ -78,7 +78,7 @@ This course builds on prior versions developed by
 
 ```{=html}
 <div id="wrap">
-  <iframe id="frame" src="https://emilelatour.github.io/BMSC_620_W26/"></iframe>
+  <iframe id="frame" src="https://emilelatour.github.io/BMSC_620_W27/"></iframe>
 </div>
 ```
 
@@ -103,7 +103,7 @@ This course builds on prior versions developed by
 
 ```{=html}
 <div id="wrap">
-  <iframe id="frame" src="https://emilelatour.github.io/BMSC_620_W26/syllabus.html"></iframe>
+  <iframe id="frame" src="https://emilelatour.github.io/BMSC_620_W27/syllabus.html"></iframe>
 </div>
 ```
 
@@ -111,7 +111,7 @@ This course builds on prior versions developed by
 
 ```{=html}
 <div id="wrap">
-  <iframe id="frame" src="https://emilelatour.github.io/BMSC_620_W26/instructors.html"></iframe>
+  <iframe id="frame" src="https://emilelatour.github.io/BMSC_620_W27/instructors.html"></iframe>
 </div>
 ```
 
@@ -119,7 +119,7 @@ This course builds on prior versions developed by
 
 ```{=html}
 <div id="wrap">
-  <iframe id="frame" src="https://emilelatour.github.io/BMSC_620_W26/resources.html"></iframe>
+  <iframe id="frame" src="https://emilelatour.github.io/BMSC_620_W27/resources.html"></iframe>
 </div>
 ```
 
@@ -145,7 +145,7 @@ This course builds on prior versions developed by
 
 ```{=html}
 <div id="wrap">
-  <iframe id="frame" src="https://emilelatour.github.io/BMSC_620_W26/schedule.html"></iframe>
+  <iframe id="frame" src="https://emilelatour.github.io/BMSC_620_W27/schedule.html"></iframe>
 </div>
 ```
 
@@ -153,7 +153,7 @@ This course builds on prior versions developed by
 
 ```{=html}
 <div id="wrap">
-  <iframe id="frame" src="https://emilelatour.github.io/BMSC_620_W26/weeks/week_01.html"></iframe>
+  <iframe id="frame" src="https://emilelatour.github.io/BMSC_620_W27/key_info/w1d1.html"></iframe>
 </div>
 ```
 
@@ -161,7 +161,7 @@ This course builds on prior versions developed by
 
 ```{=html}
 <div id="wrap">
-  <iframe id="frame" src="https://emilelatour.github.io/BMSC_620_W26/homework.html"></iframe>
+  <iframe id="frame" src="https://emilelatour.github.io/BMSC_620_W27/homework.html"></iframe>
 </div>
 ```
 
@@ -169,7 +169,7 @@ This course builds on prior versions developed by
 
 ```{=html}
 <div id="wrap">
-  <iframe id="frame" src="https://emilelatour.github.io/BMSC_620_W26/exams.html"></iframe>
+  <iframe id="frame" src="https://emilelatour.github.io/BMSC_620_W27/exams.html"></iframe>
 </div>
 ```
 
