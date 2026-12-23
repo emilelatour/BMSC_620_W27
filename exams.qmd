@@ -55,5 +55,5 @@ Upload **both** files to Sakai:
 
 - **Open book/notes:** You may use course materials, the course website, R documentation, and your notes.
 - **Work independently:** You may discuss general concepts with classmates, but do not share code, written responses, or solutions.
-- **AI tools:** Limited use only, such as clarifying an R error message. AI tools may not be used to generate solutions, interpret results, or write responses.
+- **AI tools:** Not allowed on exams, including for help with R code or error messages.
 - **Check before submitting:** Make sure your document renders to HTML without errors.
