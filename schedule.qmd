@@ -68,7 +68,7 @@ schedule_formatted <- schedule_raw %>%
     
     Slides = case_when(
       !is.na(slides_qmd) & slides_qmd != "" & !is.na(slides_pdf) & slides_pdf != "" ~ 
-        sprintf('<a href="%s" target="_blank"><iconify-icon icon="ri:slideshow-fill" width="26" height="26"></iconify-icon></a> &nbsp;&nbsp; <a href="%s" target="_blank"><iconify-icon icon="bi:file-earmark-pdf-fill" width="22" height="22"></iconify-icon></a>', slides_qmd, slides_pdf),
+        sprintf('<span class="slide-links"><a href="%s" target="_blank"><iconify-icon icon="ri:slideshow-fill" width="26" height="26"></iconify-icon></a><a href="%s" target="_blank"><iconify-icon icon="bi:file-earmark-pdf-fill" width="22" height="22"></iconify-icon></a></span>', slides_qmd, slides_pdf),
       !is.na(slides_qmd) & slides_qmd != "" ~ 
         sprintf('<a href="%s" target="_blank"><iconify-icon icon="ri:slideshow-fill" width="26" height="26"></iconify-icon></a>', slides_qmd),
       !is.na(slides_pdf) & slides_pdf != "" ~ 
