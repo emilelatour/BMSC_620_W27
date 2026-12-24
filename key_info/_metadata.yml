@@ -1,0 +1,3 @@
+# Always re-run Key Info pages, so PDF links show up once the PDFs exist
+execute:
+  freeze: false

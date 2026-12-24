@@ -29,8 +29,8 @@ By the end of class, you should be able to:
 
 **Slides**
 
-- [Lesson 0: Welcome](/lessons/00_welcome/00_welcome.qmd)
-- [Lesson 1: Introduction to data & numerical summaries](/lessons/01_intro_to_data/01_intro_to_data.qmd)
+- [Lesson 0: Welcome](/lessons/00_welcome/00_welcome.qmd) `{r} pdf_link("lessons/00_welcome/00_welcome.pdf")`
+- [Lesson 1: Introduction to data & numerical summaries](/lessons/01_intro_to_data/01_intro_to_data.qmd) `{r} pdf_link("lessons/01_intro_to_data/01_intro_to_data.pdf")`
 
 **Recording**
 

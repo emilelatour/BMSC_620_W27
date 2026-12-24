@@ -90,3 +90,11 @@ fmt_date <- function(x, fmt = "%a, %m/%d") {
 #   dplyr::mutate(date_fmt = purrr::map_chr(.x = class_date, 
 #                                           .f = \(x) fmt_date(x, fmt = "%a %b %d")))
 
+# ---- Slide PDF links ---------------------------------------------------------
+# Used on the Key Info pages. Shows a "(PDF)" link only if the file exists, so
+# there is never a dead link. make_pdfs() in post_class.R creates the files.
+
+pdf_link <- function(path) {
+  if (!file.exists(here::here(path))) return("")
+  I(paste0("([PDF](/", path, "){target=\"_blank\"})"))
+}
