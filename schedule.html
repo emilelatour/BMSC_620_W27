@@ -153,7 +153,7 @@ ul.task-list li input[type="checkbox"] {
     <div>
     <div class="quarto-title-meta-heading">Modified</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">December 23, 2026</p>
+      <p class="date-modified">December 30, 2026</p>
     </div>
   </div>
     
@@ -164,35 +164,36 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<div class="cell" data-original.code="[&quot;library(kableExtra)&quot;,&quot;&quot;,&quot;# A file's link shows only once the file is in the site.&quot;,&quot;# post_class() (in post_class.R) moves files in from _staging/.&quot;,&quot;only_if_posted <- function(path) {&quot;,&quot;  if_else(path != &quot;&quot; &amp; file.exists(here(path)), path, &quot;&quot;)&quot;,&quot;}&quot;,&quot;&quot;,&quot;# Load and process schedule data&quot;,&quot;schedule_raw <- read_csv(here(&quot;schedule_data.csv&quot;), show_col_types = FALSE) %>%&quot;,&quot;  mutate(across(everything(), ~ ifelse(is.na(.), &quot;&quot;, as.character(.)))) %>%&quot;,&quot;  mutate(across(c(key_info, slides_qmd, slides_pdf, code_along), only_if_posted))&quot;,&quot;&quot;,&quot;# Find row numbers for important events&quot;,&quot;important_row_indices <- which(&quot;,&quot;  schedule_raw$type == &quot;due_date&quot; | &quot;,&quot;  stringr::str_detect(schedule_raw$date_var, &quot;(?i)hw|exam&quot;)&quot;,&quot;)&quot;,&quot;&quot;,&quot;schedule_formatted <- schedule_raw %>%&quot;,&quot;  rowwise() %>%&quot;,&quot;  mutate(&quot;,&quot;    # Fetch formatted date string from class_dates.R&quot;,&quot;    Date = get_date_string(date_var),&quot;,&quot;    &quot;,&quot;    # Format Topic / Due Date highlight styling&quot;,&quot;    Topic = case_when(&quot;,&quot;      type == &quot;due_date&quot; ~ sprintf('<span style=&quot;color: #3070BF; font-weight: bold;&quot;>%s</span>', topic),&quot;,&quot;      type == &quot;lab&quot; ~ sprintf('<em>%s</em>', topic),&quot;,&quot;      type == &quot;holiday&quot; ~ sprintf('<strong>%s</strong>', topic),&quot;,&quot;      TRUE ~ topic&quot;,&quot;    ),&quot;,&quot;    &quot;,&quot;    # Generate Iconify HTML&quot;,&quot;    `Key Info` = if_else(&quot;,&quot;      !is.na(key_info) &amp; key_info != &quot;&quot;, &quot;,&quot;      sprintf('<a href=&quot;%s&quot; target=&quot;_blank&quot;><iconify-icon icon=&quot;tabler:info-circle-filled&quot; width=&quot;26&quot; height=&quot;26&quot;></iconify-icon></a>', key_info), &quot;,&quot;      &quot;&quot;&quot;,&quot;    ),&quot;,&quot;    &quot;,&quot;    Slides = case_when(&quot;,&quot;      !is.na(slides_qmd) &amp; slides_qmd != &quot;&quot; &amp; !is.na(slides_pdf) &amp; slides_pdf != &quot;&quot; ~ &quot;,&quot;        sprintf('<span class=&quot;slide-links&quot;><a href=&quot;%s&quot; target=&quot;_blank&quot;><iconify-icon icon=&quot;ri:slideshow-fill&quot; width=&quot;26&quot; height=&quot;26&quot;></iconify-icon></a><a href=&quot;%s&quot; target=&quot;_blank&quot;><iconify-icon icon=&quot;bi:file-earmark-pdf-fill&quot; width=&quot;22&quot; height=&quot;22&quot;></iconify-icon></a></span>', slides_qmd, slides_pdf),&quot;,&quot;      !is.na(slides_qmd) &amp; slides_qmd != &quot;&quot; ~ &quot;,&quot;        sprintf('<a href=&quot;%s&quot; target=&quot;_blank&quot;><iconify-icon icon=&quot;ri:slideshow-fill&quot; width=&quot;26&quot; height=&quot;26&quot;></iconify-icon></a>', slides_qmd),&quot;,&quot;      !is.na(slides_pdf) &amp; slides_pdf != &quot;&quot; ~ &quot;,&quot;        sprintf('<a href=&quot;%s&quot; target=&quot;_blank&quot;><iconify-icon icon=&quot;bi:file-earmark-pdf-fill&quot; width=&quot;22&quot; height=&quot;22&quot;></iconify-icon></a>', slides_pdf),&quot;,&quot;      TRUE ~ &quot;&quot;&quot;,&quot;    ),&quot;,&quot;    &quot;,&quot;    `Code-along` = if_else(&quot;,&quot;      !is.na(code_along) &amp; code_along != &quot;&quot;,&quot;,&quot;      sprintf('<a href=&quot;%s&quot; download=&quot;%s&quot;><iconify-icon icon=&quot;mdi:code-braces-box&quot; width=&quot;28&quot; height=&quot;28&quot;></iconify-icon></a>', code_along, basename(code_along)),&quot;,&quot;      &quot;&quot;&quot;,&quot;    ),&quot;,&quot;&quot;,&quot;    Recording = if_else(&quot;,&quot;      !is.na(recording) &amp; recording != &quot;&quot;, &quot;,&quot;      sprintf('<a href=&quot;%s&quot; target=&quot;_blank&quot;><iconify-icon icon=&quot;mdi:video&quot; width=&quot;28&quot; height=&quot;28&quot;></iconify-icon></a>', recording), &quot;,&quot;      &quot;&quot;&quot;,&quot;    )&quot;,&quot;  ) %>%&quot;,&quot;  ungroup() %>%&quot;,&quot;  mutate(&quot;,&quot;    Week = lamisc::check_above(week), &quot;,&quot;    Date = lamisc::check_above(Date)&quot;,&quot;  ) %>%&quot;,&quot;  select(&quot;,&quot;    Week, &quot;,&quot;    Date, &quot;,&quot;    Lesson = lesson, &quot;,&quot;    Topic, &quot;,&quot;    Readings = readings, &quot;,&quot;    `Key Info`, &quot;,&quot;    Slides, &quot;,&quot;    `Code-along`,&quot;,&quot;    Recording&quot;,&quot;  )&quot;,&quot;&quot;,&quot;# Render HTML Table via kable + kableExtra&quot;,&quot;cat('<div class=&quot;table-responsive&quot;>')&quot;,&quot;&quot;,&quot;schedule_formatted %>%&quot;,&quot;  knitr::kable(&quot;,&quot;    format = &quot;html&quot;,&quot;,&quot;    escape = FALSE,&quot;,&quot;    align = c(&quot;c&quot;, &quot;c&quot;, &quot;c&quot;, &quot;l&quot;, &quot;c&quot;, &quot;c&quot;, &quot;c&quot;, &quot;c&quot;, &quot;c&quot;),&quot;,&quot;    table.attr = 'class=&quot;schedule-table&quot;'&quot;,&quot;  ) %>%&quot;,&quot;  row_spec(important_row_indices, extra_css = &quot;font-weight: bold; background-color: #f0f7ff;&quot;) %>%&quot;,&quot;  cat() &quot;,&quot;  &quot;,&quot;cat('</div>')&quot;,&quot;&quot;]">
 <div class="table-responsive">
 <table class="schedule-table">
 <thead>
 <tr>
-<th style="text-align:center;">
+<th scope="col" style="text-align:center;">
 Week
 </th>
-<th style="text-align:center;">
+<th scope="col" style="text-align:center;">
 Date
 </th>
-<th style="text-align:center;">
+<th scope="col" style="text-align:center;">
 Lesson
 </th>
-<th style="text-align:left;">
+<th scope="col" style="text-align:left;">
 Topic
 </th>
-<th style="text-align:center;">
+<th scope="col" style="text-align:center;">
 Readings
 </th>
-<th style="text-align:center;">
+<th scope="col" style="text-align:center;">
 Key Info
 </th>
-<th style="text-align:center;">
+<th scope="col" style="text-align:center;">
 Slides
 </th>
-<th style="text-align:center;">
+<th scope="col" style="text-align:center;">
 Code-along
 </th>
-<th style="text-align:center;">
+<th scope="col" style="text-align:center;">
 Recording
 </th>
 </tr>
@@ -1283,6 +1284,7 @@ Fri, 03/19
 </tr>
 </tbody>
 </table>
+</div>
 </div>
 
 
